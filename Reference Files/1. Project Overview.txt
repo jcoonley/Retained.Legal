@@ -1,0 +1,419 @@
+1. Project Overview
+Goal: Build a high-tech, professional splash page for Retained.Legal that showcases AI-driven, privileged legal tools and sets the stage for future integrations (payments, n8n bots, client portal, etc.).
+
+Key Objectives:
+
+Communicate security (attorney-client privilege), innovation (AI), and seamless attorney escalation.
+
+Establish clear content hierarchy and modular layout.
+
+Use modern front-end techniques (responsive CSS, Three.js for 3D background, semantic HTML, accessibility, performance optimizations).
+
+Ensure maintainability and scalability.
+
+2. Tech Stack & Folder Structure
+bash
+Copy
+Edit
+/src
+  /css
+    └── style.css         ← Core styles (variables, layout, components)
+  /js
+    ├── three.min.js      ← Three.js library
+    └── splash.js         ← Custom initialization & animation
+  index.html             ← Splash page entry point
+Recommendations:
+
+Use a bundler (Webpack/Rollup/Vite) or include via <script> tags if simpler.
+
+Write CSS in a modular, BEM-inspired style.
+
+Serve over HTTPS and add CSP headers.
+
+3. Semantic HTML Structure
+html
+Copy
+Edit
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Retained.Legal – The Intelligent Edge</title>
+  <meta name="description" content="Upgrade your counsel: AI-powered legal tools secured by attorney-client privilege in a proprietary workspace.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
+
+  <!-- Main Content -->
+  <header class="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">Upgrade Your Counsel. The Future of Legal Prep is Privileged.</h1>
+      <p class="hero__subtitle">
+        AI-powered legal tools secured by attorney-client privilege, ensuring your sensitive case information remains confidential while harnessing advanced technology to streamline your legal strategy.
+      </p>
+      <a href="/tiers" class="button button--primary hero__cta">Explore Tiers &amp; Activate</a>
+    </div>
+  </header>
+
+  <section class="features" aria-labelledby="features-heading">
+    <h2 id="features-heading" class="features__heading">Secure, Intelligent, and Seamlessly Integrated</h2>
+    <ul class="features__list">
+      <li class="feature">
+        <svg class="feature__icon" aria-hidden="true">…shield icon…</svg>
+        <h3 class="feature__title">Attorney-Client Privilege</h3>
+        <p class="feature__desc">Your information is safeguarded from your very first interaction, maintaining complete confidentiality at every step.</p>
+      </li>
+      <li class="feature">
+        <svg class="feature__icon" aria-hidden="true">…AI icon…</svg>
+        <h3 class="feature__title">AI-Powered Intelligence</h3>
+        <p class="feature__desc">Utilize advanced legal AI, trained on millions of cases and legal precedents, to provide rapid, accurate, and insightful analysis.</p>
+      </li>
+      <li class="feature">
+        <svg class="feature__icon" aria-hidden="true">…clock icon…</svg>
+        <h3 class="feature__title">Instant Results</h3>
+        <p class="feature__desc">Draft, analyze, and organize your legal documents with speed and precision, ensuring readiness at any stage.</p>
+      </li>
+      <li class="feature">
+        <svg class="feature__icon" aria-hidden="true">…support icon…</svg>
+        <h3 class="feature__title">On-Demand Attorney Review</h3>
+        <p class="feature__desc">Instantly transition from AI-driven preparation to professional attorney support whenever you require human expertise.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="demo" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">See Retained.Legal in Action</h2>
+    <p class="demo__text">Discover how our privileged AI tools and structured intake process transform legal preparation.</p>
+    <!-- Embed video or interactive demo -->
+    <div class="demo__video">
+      <iframe src="https://www.youtube.com/embed/…"
+              title="Retained.Legal Demo"
+              frameborder="0"
+              allow="accelerometer; encrypted-media;"
+              allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="testimonials" aria-labelledby="testimonials-heading">
+    <h2 id="testimonials-heading">What Our Clients Say</h2>
+    <ul class="testimonials__list">
+      <li class="testimonial">
+        <blockquote class="testimonial__quote">
+          “Retained.Legal allowed me to confidently prepare and organize my legal documents securely, knowing attorney oversight was always just a click away.”
+        </blockquote>
+        <p class="testimonial__author">— Tech Startup Founder, Austin, TX</p>
+      </li>
+      <li class="testimonial">
+        <blockquote class="testimonial__quote">
+          “The privileged AI environment is a game-changer. Secure, efficient, and streamlined—this is how legal prep should always be.”
+        </blockquote>
+        <p class="testimonial__author">— Small Business Owner, Houston, TX</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer__branding">
+      <img src="/assets/logo-white.png" alt="Retained.Legal logo">
+      <p>AI-driven legal tools under attorney-client privilege.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/tiers">Membership Tiers</a>
+      <a href="/login">Client Portal</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <p class="footer__legal">&copy; 2025 Retained.Legal. All rights reserved.</p>
+  </footer>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/splash.js"></script>
+</body>
+</html>
+4. CSS Guidelines (style.css)
+css
+Copy
+Edit
+/*--------------------------------------------------------------
+  1. Variables & Base Styles
+--------------------------------------------------------------*/
+:root {
+  /* Colors */
+  --color-bg-start: #1a0c3b;
+  --color-bg-end:   #0f051e;
+  --color-text:     #f0f0f0;
+  --color-accent:   #00e5ff;
+
+  /* Typography */
+  --font-primary:   'Poppins', sans-serif;
+  --h1-size:        3.5rem;
+  --h2-size:        2rem;
+  --base-size:      1rem;
+
+  /* Spacing */
+  --spacer:         1rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-primary);
+  font-size: var(--base-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/*--------------------------------------------------------------
+  2. Hero Section
+--------------------------------------------------------------*/
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 var(--spacer);
+}
+
+.hero__title {
+  font-size: var(--h1-size);
+  font-weight: 600;
+  margin-bottom: var(--spacer);
+  opacity: 0; animation: fadeIn 1s ease-out forwards; animation-delay: .2s;
+}
+
+.hero__subtitle {
+  max-width: 700px;
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: calc(var(--spacer) * 1.5);
+  opacity: 0; animation: fadeIn 1s ease-out forwards; animation-delay: .5s;
+}
+
+.hero__cta {
+  display: inline-block;
+  padding: .8rem 2rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50px;
+  backdrop-filter: blur(5px);
+  transition: .3s ease;
+  text-decoration: none;
+  color: var(--color-text);
+  opacity: 0; animation: fadeIn 1s ease-out forwards; animation-delay: .8s;
+}
+
+.hero__cta:hover {
+  box-shadow: 0 0 15px var(--color-accent);
+  transform: translateY(-3px);
+}
+
+/*--------------------------------------------------------------
+  3. Features
+--------------------------------------------------------------*/
+.features {
+  padding: calc(var(--spacer) * 4) var(--spacer);
+  text-align: center;
+}
+
+.features__heading {
+  font-size: var(--h2-size);
+  margin-bottom: calc(var(--spacer) * 2);
+}
+
+.features__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: calc(var(--spacer) * 2);
+  list-style: none;
+  padding: 0;
+}
+
+.feature__icon {
+  width: 48px;
+  height: 48px;
+  fill: var(--color-accent);
+  margin-bottom: var(--spacer);
+}
+
+.feature__title {
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+.feature__desc {
+  font-weight: 300;
+}
+
+/*--------------------------------------------------------------
+  4. Demo & Testimonials
+--------------------------------------------------------------*/
+.demo,
+.testimonials {
+  padding: calc(var(--spacer) * 4) var(--spacer);
+}
+
+.demo__video iframe {
+  width: 100%;
+  max-width: 800px;
+  height: 450px;
+  border: none;
+  border-radius: 8px;
+}
+
+.testimonials__list {
+  list-style: none;
+  padding: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.testimonial {
+  margin-bottom: calc(var(--spacer) * 2);
+}
+
+.testimonial__quote {
+  font-style: italic;
+  margin-bottom: .5rem;
+}
+
+.testimonial__author {
+  text-align: right;
+  font-weight: 600;
+}
+
+/*--------------------------------------------------------------
+  5. Footer
+--------------------------------------------------------------*/
+.site-footer {
+  background: rgba(0,0,0,0.3);
+  padding: calc(var(--spacer) * 2) var(--spacer);
+  text-align: center;
+}
+
+.footer__branding img {
+  width: 120px;
+  margin-bottom: .5rem;
+}
+
+.footer__nav a {
+  margin: 0 .5rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+  6. Animations & Utility
+--------------------------------------------------------------*/
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+@media (max-width: 768px) {
+  .hero__title { font-size: 2.5rem; }
+  .hero__subtitle { font-size: 1rem; }
+  .demo__video iframe { height: 250px; }
+}
+5. JavaScript: Three.js Background (splash.js)
+js
+Copy
+Edit
+// splash.js
+const canvas = document.getElementById('bg-3d');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+camera.position.z = 5;
+
+// Geometry & Material
+const geometry = new THREE.IcosahedronGeometry(1.5, 1);
+const material = new THREE.MeshStandardMaterial({
+  color: 0x6a0dad,
+  emissive: 0x8a2be2,
+  emissiveIntensity: 0.7,
+  wireframe: true
+});
+const plexus = new THREE.Mesh(geometry, material);
+scene.add(plexus);
+
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff, 0.1));
+const pointLight = new THREE.PointLight(0x00e5ff, 1.5);
+pointLight.position.set(5,5,5);
+scene.add(pointLight);
+
+// Mouse Interaction
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+// Animation Loop
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  plexus.rotation.x = 0.2 * t + mouseY * 0.5;
+  plexus.rotation.y = 0.2 * t + mouseX * 0.5;
+  renderer.render(scene, camera);
+}
+animate();
+
+// Responsive
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+6. Best Practices & Next Steps
+Accessibility (a11y):
+
+Ensure all images/icons have aria-hidden="true" if decorative or meaningful alt text.
+
+Use proper heading hierarchy (<h1> → <h2> …).
+
+Ensure sufficient color contrast (WCAG AA).
+
+Performance:
+
+Lazy-load the demo video iframe.
+
+Minify CSS/JS in production.
+
+Use prefers-reduced-motion media query to disable animations for users who opt out.
+
+SEO & Analytics:
+
+Add meta tags (description, open graph).
+
+Integrate Google Analytics / Tag Manager in footer of <body>.
+
+Future Integrations:
+
+Reserve CSS classes / JS hooks for payment modals and n8n-triggered chat widgets.
+
+Keep markup semantic for easier componentization (React/Vue) later on.
+
+With these instructions, your web dev team will have a clear blueprint—content, visuals, code structure, and best practices—ready to translate into high-fidelity mockups and production code.
+
+
+
+

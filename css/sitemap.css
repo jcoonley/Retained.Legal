@@ -1,0 +1,301 @@
+/**
+ * Sitemap Styles
+ * Styling for footer sitemap and navigation elements
+ */
+
+/* Sitemap Container */
+.site-map {
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+.site-map__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    margin: 0 auto 1rem;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: auto;
+}
+
+.site-map__toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.site-map__toggle:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.site-map__toggle i {
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+/* Sitemap Content */
+.site-map__content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+}
+
+.site-map__content.expanded {
+    max-height: 1200px;
+    opacity: 1;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.site-map__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.site-map__section h4 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    position: relative;
+}
+
+.site-map__section h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--accent-color, #3A86FF);
+}
+
+.site-map__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-map__list li {
+    margin-bottom: 0.5rem;
+}
+
+.site-map__list a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.site-map__list a:hover {
+    color: white;
+}
+
+.site-map__list a i {
+    margin-right: 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* Client data status bar */
+.client-data-status {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.client-data-status.connected {
+    background: rgba(58, 134, 255, 0.1);
+    border: 1px solid rgba(58, 134, 255, 0.3);
+}
+
+.status-icon {
+    margin-right: 0.75rem;
+}
+
+.client-data-status.connected .status-icon i {
+    color: #3A86FF;
+}
+
+.client-data-status.connected .site-map__content.show {
+    display: block;
+}
+
+/* Client Connection Status Styles */
+.client-connection-status {
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.client-connection-status.connected {
+    background-color: #e8f5e9;
+    border-left: 4px solid #4caf50;
+}
+
+.client-connection-status.disconnected {
+    background-color: #f5f5f5;
+    border-left: 4px solid #9e9e9e;
+}
+
+.connection-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.connected .connection-icon {
+    background-color: #4caf50;
+    color: white;
+}
+
+.disconnected .connection-icon {
+    background-color: #9e9e9e;
+    color: white;
+}
+
+.connection-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.connection-status {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.connected .connection-status {
+    color: #2e7d32;
+}
+
+.disconnected .connection-status {
+    color: #616161;
+}
+
+.client-name {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.client-email, .client-id {
+    font-size: 14px;
+    color: #616161;
+}
+
+.connection-message {
+    font-size: 14px;
+    color: #757575;
+}
+
+.disconnect-btn {
+    background: transparent;
+    border: none;
+    color: #d32f2f;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.disconnect-btn:hover {
+    background-color: rgba(211, 47, 47, 0.1);
+}
+
+.connect-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: #2196f3;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.connect-btn:hover {
+    background-color: #1976d2;
+    text-decoration: none;
+}
+
+.connect-btn i {
+    font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .site-map__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-map__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-map__toggle span {
+        font-size: 14px;
+    }
+    
+    .site-map__grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .site-map__section h4 {
+        font-size: 16px;
+    }
+    
+    .site-map__list li a {
+        font-size: 14px;
+    }
+    
+    .client-connection-status {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+    }
+    
+    .connection-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .client-name {
+        font-size: 16px;
+    }
+    
+    .client-email, .client-id {
+        font-size: 12px;
+    }
+}

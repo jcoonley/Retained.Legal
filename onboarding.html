@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complete onboarding to access Retained.Legal's privileged legal workspace" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Onboarding | Retained.Legal</title>
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/additional-styles.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" type="image/png">
+</head>
+<body class="onboarding-page">
+  <!-- Header (minimal) -->
+  <header class="header header--minimal">
+    <div class="container">
+      <div class="header__logo">
+        <a href="index.html">
+          <img src="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" alt="Retained.Legal Logo" class="logo-primary">
+        </a>
+      </div>
+      <nav class="header__nav">
+        <ul>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="disclaimers.html">Disclaimers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 1rem; max-width: 900px;">
+    <section class="card" style="padding: 2rem;">
+      <h1 style="margin-top: 0;">Complete Your Onboarding</h1>
+      <p>
+        To access your privileged workspace, please review and confirm the following.
+        You can read our <a href="terms.html">Terms of Service</a> and <a href="disclaimers.html">Disclaimers</a> at any time.
+      </p>
+
+      <form id="onboardingForm" novalidate>
+        <div class="form-group" style="margin: 1rem 0;">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="acceptTos" />
+            <span class="checkmark"></span>
+            <span class="checkbox-label">I agree to the <a href="terms.html">Terms of Service</a></span>
+          </label>
+        </div>
+
+        <div class="form-group" style="margin: 1rem 0;">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="acceptDisclaimers" />
+            <span class="checkmark"></span>
+            <span class="checkbox-label">I acknowledge the <a href="disclaimers.html">Disclaimers</a></span>
+          </label>
+        </div>
+
+        <div class="form-group" style="margin: 1rem 0;">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="texasOnly" />
+            <span class="checkmark"></span>
+            <span class="checkbox-label">I am a Texas resident or a Texas-based business</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: .75rem;">
+          <button id="continueBtn" class="btn btn--primary" type="submit" disabled>
+            <span>Continue</span>
+          </button>
+          <button id="signoutBtn" class="btn btn--outline" type="button">Sign Out</button>
+        </div>
+
+        <div id="onboardingMessage" class="notification" style="display:none; margin-top: 1rem;"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer footer--minimal">
+    <div class="container">
+      <div class="footer-minimal__content">
+        <p>&copy; 2025 Retained.Legal. All rights reserved.</p>
+        <div class="footer-minimal__links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="disclaimers.html">Disclaimers</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+{
+  "name": "Matter Intake Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "matter-intake",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {
+          "cors": {
+            "allowedOrigins": "*"
+          }
+        }
+      },
+      "id": "webhook-matter-intake",
+      "name": "Matter Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300],
+      "webhookId": "matter-intake-main"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"action\"]}}",
+              "operation": "equals",
+              "value2": "create_matter"
+            }
+          ]
+        }
+      },
+      "id": "if-create-matter",
+      "name": "IF Create Matter",
+      "type": "n8n-nodes-base.if",
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "append",
+        "baseId": "={{$json[\"baseId\"]}}",
+        "tableId": "={{$json[\"tables\"][\"clients\"]}}",
+        "options": {
+          "fields": {
+            "values": {
+              "Client ID": "={{$json[\"data\"][\"clientId\"]}}",
+              "First Name": "={{$json[\"data\"][\"clientData\"][\"firstName\"]}}",
+              "Last Name": "={{$json[\"data\"][\"clientData\"][\"lastName\"]}}",
+              "Email": "={{$json[\"data\"][\"clientData\"][\"email\"]}}",
+              "Phone": "={{$json[\"data\"][\"clientData\"][\"phone\"]}}",
+              "Company": "={{$json[\"data\"][\"clientData\"][\"company\"]}}",
+              "Created": "={{$now}}"
+            }
+          }
+        }
+      },
+      "id": "airtable-create-client",
+      "name": "Create/Update Client",
+      "type": "n8n-nodes-base.airtable",
+      "position": [650, 200]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "append",
+        "baseId": "={{$json[\"baseId\"]}}",
+        "tableId": "={{$json[\"tables\"][\"matters\"]}}",
+        "options": {
+          "fields": {
+            "values": {
+              "Matter ID": "={{$json[\"data\"][\"matterId\"]}}",
+              "Client": ["={{$node[\"airtable-create-client\"].json[\"id\"]}}"],
+              "Description": "={{$json[\"data\"][\"matterData\"][\"matterDescription\"]}}",
+              "Type": "={{$json[\"data\"][\"matterData\"][\"matterType\"]}}",
+              "Urgency": "={{$json[\"data\"][\"matterData\"][\"urgencyLevel\"]}}",
+              "Services Needed": "={{$json[\"data\"][\"matterData\"][\"initialPurpose\"].join(\", \")}}",
+              "Strategy": "={{$json[\"data\"][\"matterData\"][\"strategy\"]}}",
+              "Budget Range": "={{$json[\"data\"][\"matterData\"][\"budgetRange\"]}}",
+              "Desired Actions": "={{$json[\"data\"][\"matterData\"][\"desiredActions\"]}}",
+              "Intake Method": "={{$json[\"data\"][\"intakeMethod\"]}}",
+              "Status": "New",
+              "Created": "={{$now}}"
+            }
+          }
+        }
+      },
+      "id": "airtable-create-matter",
+      "name": "Create Matter",
+      "type": "n8n-nodes-base.airtable",
+      "position": [850, 200]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-chat",
+        "responseMode": "lastNode",
+        "options": {
+          "cors": {
+            "allowedOrigins": "*"
+          }
+        }
+      },
+      "id": "webhook-ai-chat",
+      "name": "AI Chat Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 500],
+      "webhookId": "matter-intake-ai"
+    },
+    {
+      "parameters": {
+        "mode": "chat",
+        "modelId": "gpt-4",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a legal intake assistant. Extract key information from the user's message about their legal matter. Always be professional and empathetic. Extract: matter type (Business/Personal/Both), urgency level, services needed, and any other relevant details. Respond naturally while guiding the conversation to collect necessary information."
+            },
+            {
+              "role": "user",
+              "content": "={{$json[\"message\"]}}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 500
+        }
+      },
+      "id": "openai-process",
+      "name": "Process with AI",
+      "type": "n8n-nodes-base.openAi",
+      "position": [450, 500]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Extract structured data from AI response\nconst aiResponse = $input.first().json.choices[0].message.content;\nconst context = $node[\"webhook-ai-chat\"].json.context;\n\n// Initialize extracted data\nlet extractedData = {};\n\n// Extract matter type\nif (aiResponse.toLowerCase().includes('business')) {\n  extractedData.matterType = 'Business';\n} else if (aiResponse.toLowerCase().includes('personal')) {\n  extractedData.matterType = 'Personal';\n}\n\n// Extract urgency\nif (aiResponse.toLowerCase().includes('urgent') || aiResponse.toLowerCase().includes('immediately')) {\n  extractedData.urgencyLevel = 'Critical';\n} else if (aiResponse.toLowerCase().includes('soon')) {\n  extractedData.urgencyLevel = 'High';\n}\n\n// Determine next context\nlet nextContext = context;\nconst contextFlow = {\n  'initial': 'matter_type',\n  'matter_type': 'urgency',\n  'urgency': 'services',\n  'services': 'additional_info',\n  'additional_info': 'complete'\n};\n\nif (extractedData.matterType && context === 'initial') {\n  nextContext = 'urgency';\n} else if (extractedData.urgencyLevel && context === 'matter_type') {\n  nextContext = 'services';\n} else if (contextFlow[context]) {\n  nextContext = contextFlow[context];\n}\n\n// Check if intake is complete\nconst isComplete = nextContext === 'complete' || \n  (extractedData.matterType && extractedData.urgencyLevel);\n\nreturn {\n  response: aiResponse,\n  extractedData: extractedData,\n  nextContext: nextContext,\n  complete: isComplete\n};"
+      },
+      "id": "code-extract-data",
+      "name": "Extract Data",
+      "type": "n8n-nodes-base.code",
+      "position": [650, 500]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "file-upload",
+        "responseMode": "lastNode",
+        "options": {
+          "cors": {
+            "allowedOrigins": "*"
+          },
+          "rawBody": true
+        }
+      },
+      "id": "webhook-file-upload",
+      "name": "File Upload Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 700],
+      "webhookId": "matter-intake-files"
+    },
+    {
+      "parameters": {
+        "operation": "uploadAttachment",
+        "baseId": "={{$json[\"baseId\"]}}",
+        "tableId": "={{$json[\"tables\"][\"matters\"]}}",
+        "recordId": "={{$json[\"matterId\"]}}",
+        "fieldId": "Documents",
+        "binaryPropertyName": "data"
+      },
+      "id": "airtable-upload-file",
+      "name": "Upload to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [450, 700]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "url",
+              "value": "={{$node[\"airtable-upload-file\"].json[\"url\"]}}"
+            },
+            {
+              "name": "attachmentId",
+              "value": "={{$node[\"airtable-upload-file\"].json[\"id\"]}}"
+            }
+          ]
+        }
+      },
+      "id": "set-response",
+      "name": "Set Response",
+      "type": "n8n-nodes-base.set",
+      "position": [650, 700]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"action\"]}}",
+              "operation": "equals",
+              "value2": "save_draft"
+            }
+          ]
+        }
+      },
+      "id": "if-save-draft",
+      "name": "IF Save Draft",
+      "type": "n8n-nodes-base.if",
+      "position": [450, 400]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "baseId": "={{$json[\"baseId\"]}}",
+        "tableId": "={{$json[\"tables\"][\"matters\"]}}",
+        "id": "={{$json[\"matterId\"]}}",
+        "options": {
+          "fields": {
+            "values": {
+              "Status": "Draft",
+              "Draft Data": "={{JSON.stringify($json[\"data\"])}}",
+              "Last Saved": "={{$json[\"savedAt\"]}}"
+            }
+          }
+        }
+      },
+      "id": "airtable-save-draft",
+      "name": "Save Draft",
+      "type": "n8n-nodes-base.airtable",
+      "position": [650, 400]
+    },
+    {
+      "parameters": {
+        "fromEmail": "intake@retained.legal",
+        "toEmail": "admin@retained.legal",
+        "subject": "New Matter Intake - {{$json[\"data\"][\"clientData\"][\"firstName\"]}} {{$json[\"data\"][\"clientData\"][\"lastName\"]}}",
+        "text": "A new matter intake has been submitted.\n\nClient: {{$json[\"data\"][\"clientData\"][\"firstName\"]}} {{$json[\"data\"][\"clientData\"][\"lastName\"]}}\nEmail: {{$json[\"data\"][\"clientData\"][\"email\"]}}\nMatter Type: {{$json[\"data\"][\"matterData\"][\"matterType\"]}}\nUrgency: {{$json[\"data\"][\"matterData\"][\"urgencyLevel\"]}}\n\nDescription:\n{{$json[\"data\"][\"matterData\"][\"matterDescription\"]}}\n\nView in Airtable: [Link to record]"
+      },
+      "id": "email-notification",
+      "name": "Send Email Notification",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [1050, 200]
+    }
+  ],
+  "connections": {
+    "webhook-matter-intake": {
+      "main": [
+        [
+          {
+            "node": "if-create-matter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "if-save-draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if-create-matter": {
+      "main": [
+        [
+          {
+            "node": "airtable-create-client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "airtable-create-client": {
+      "main": [
+        [
+          {
+            "node": "airtable-create-matter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "airtable-create-matter": {
+      "main": [
+        [
+          {
+            "node": "email-notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "webhook-ai-chat": {
+      "main": [
+        [
+          {
+            "node": "openai-process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "openai-process": {
+      "main": [
+        [
+          {
+            "node": "code-extract-data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "webhook-file-upload": {
+      "main": [
+        [
+          {
+            "node": "airtable-upload-file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "airtable-upload-file": {
+      "main": [
+        [
+          {
+            "node": "set-response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if-save-draft": {
+      "main": [
+        [
+          {
+            "node": "airtable-save-draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  }
+}

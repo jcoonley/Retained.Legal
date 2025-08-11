@@ -1,0 +1,1427 @@
+ 
+
+Retained.Legal: A Strategic Implementation and Compliance 
+Playbook 
+
+ 
+
+ 
+
+Part I: Implementation Playbook – A Best-Practices Guide for 
+Retained.Legal 
+
+ 
+
+ 
+
+Introduction: The Promise and Peril of Privileged Self-Help 
+
+ 
+
+The Retained.Legal platform represents a significant innovation in the delivery of legal 
+services, aiming to bridge the access-to-justice gap by empowering prospective 
+clients with AI-driven research capabilities within a legally privileged environment. The 
+model—offering "privileged self-help" under a "Technically Limited Retainer"—is 
+predicated on establishing a circumscribed attorney-client relationship from the 
+moment of user engagement. This structure is designed to shield the user's 
+preliminary research, AI interactions, and generated work product from discovery, a 
+protection not afforded by public AI tools. 
+
+While promising, this model operates at the confluence of several complex and 
+high-risk domains: limited scope representation, attorney-client privilege in the digital 
+age, the unauthorized practice of law, and the ethical supervision of artificial 
+intelligence. Success and long-term viability depend not on technological prowess 
+alone, but on a meticulously crafted ethical, contractual, and operational framework. 
+This Playbook provides that framework. It is a comprehensive, risk-mitigation guide 
+grounded in Texas law, regulatory guidance, and operational best practices, designed 
+to enable Retained.Legal to innovate responsibly and build a defensible, trusted 
+platform. 
+
+ 
+
+
+Section 1: The Ethical Foundation of the "Technically Limited Retainer" in Texas 
+
+ 
+
+The entire legal and ethical architecture of the Retained.Legal platform rests upon the 
+successful creation of a valid, albeit narrowly defined, attorney-client relationship at 
+the point of user signup. This section deconstructs the requirements under Texas law 
+for establishing this foundation. 
+
+ 
+
+1.1 Structuring a Compliant Limited Scope Representation Under TDRPC 1.02 
+
+ 
+
+The ethical gateway for the Retained.Legal model is provided by the Texas Disciplinary 
+Rules of Professional Conduct (TDRPC). Rule 1.02(b) explicitly states that "[a] lawyer 
+may limit the scope, objectives and general methods of the representation if the client 
+consents after consultation".1 This rule permits the unbundling of legal services, which 
+is the cornerstone of the platform's offering. 
+
+The critical term is "consultation." For the consent to be valid, it must be informed. In 
+the context of a digital platform, the entire user onboarding process—from the initial 
+marketing language to the signup screens, fee explanation, and click-through 
+agreements—collectively constitutes this consultation. Comment 4 to Rule 1.02 
+clarifies that a retainer may be for a "specifically defined objective".2 For 
+Retained.Legal, this objective must be defined with surgical precision: the firm is 
+engaged for the sole purpose of establishing a confidential and privileged 
+environment, thereby allowing the client to conduct self-directed, AI-assisted 
+preliminary research and work-product generation. The consultation process must be 
+equally clear about what the firm is 
+
+not doing: it is not providing legal advice, it is not reviewing AI-generated outputs 
+without a subsequent and separate engagement, it is not guaranteeing the accuracy 
+of the AI, and it is not representing the client in any matter before a third party or 
+tribunal. 
+
+A significant ethical boundary is articulated in Comment 5 to Rule 1.02, which warns 
+that an agreement cannot limit the scope of representation so severely as to violate 
+the duty of competence under Rule 1.01, nor can it ask the client to surrender 
+fundamental rights, such as the right to terminate the lawyer's services.2 This has 
+direct implications for the platform's design and disclosures. If the platform implies 
+
+
+that the AI's output is legally sound and can be relied upon without independent 
+verification, it would constitute incompetent representation, rendering the limited 
+scope agreement unethical and void. 
+
+Therefore, the clarity of the user interface is not merely a matter of good design but is 
+a core component of the firm's ethical duty. The "consultation" required by Rule 
+1.02(b) is achieved through the user's digital experience. If that experience is 
+misleading, uses coercive "dark patterns," or buries essential limitations in dense legal 
+text, a disciplinary body could readily find that the user's consent was not truly 
+"informed" as defined by the TDRPC.3 An invalid consent would unravel the limited 
+retainer, destroying the claim of privilege from its inception and exposing the firm to 
+significant ethical and malpractice liability. 
+
+Recommendation: The firm must treat the user onboarding flow as a critical legal 
+process. This requires a multi-disciplinary approach, engaging user experience (UX) 
+designers and plain-language writers to work directly with legal counsel. The process 
+should feature mandatory, non-skippable screens that use clear, simple language to 
+articulate the precise scope and limitations of the "Technically Limited Retainer" 
+before any payment is made or agreement is finalized. 
+
+ 
+
+1.2 Characterizing the Initial Fee: Navigating the "True Retainer" Trap of Opinion 
+611 
+
+ 
+
+The fee structure for the platform must be designed to avoid a common ethical pitfall 
+for Texas lawyers concerning retainers. Texas Professional Ethics Committee Opinion 
+611, interpreting TDRPC 1.04 and 1.14, creates a stark distinction between a "true 
+non-refundable retainer" and an advance payment for future services.4 A true retainer 
+is a fee paid 
+
+solely to secure a lawyer's availability and to compensate the lawyer for opportunities 
+foregone by accepting the engagement; it is considered earned upon receipt and may 
+be placed in the firm's operating account.4 In contrast, any fee that includes payment 
+for the actual provision of legal 
+
+services is considered an advance and must be placed in a client trust account until 
+earned.4 
+
+The fee paid by a Retained.Legal user is unequivocally a payment for a service: the 
+
+
+establishment of the privileged relationship and access to the AI-powered research 
+platform. Attempting to label this fee a "true non-refundable retainer" would be an 
+ethical violation under the clear guidance of Opinion 611. The opinion explicitly states 
+that a lawyer cannot denominate a payment as a "non-refundable retainer" if it 
+includes payment for future legal services.4 Doing so and placing such a fee directly 
+into an operating account would violate the trust account requirements of TDRPC 1.14. 
+
+To comply, the firm must abandon the traditional "retainer" terminology and its 
+connotations. The payment should be structured and described as a minimal, 
+earned-upon-receipt flat fee for the specific, limited-scope service that is rendered 
+immediately and in its entirety upon payment. The service being provided is the 
+creation of the privileged legal environment and the granting of access to the secure 
+platform. Because this service is delivered in full at the moment of purchase, the fee is 
+earned at that moment. This structure avoids the trust account complexities of TDRPC 
+1.14 while respecting the principles of Opinion 611 by not mischaracterizing the nature 
+of the fee. 
+
+Recommendation: The fee should be designated as a "Privilege Establishment Fee" 
+or "Initial Limited Engagement Fee." The engagement agreement and all billing 
+descriptions must explicitly state that this fee compensates the firm for the discrete 
+and fully-rendered service of establishing the attorney-client relationship and 
+providing access to the secure research platform for a defined period. 
+
+ 
+
+1.3 Supervising the AI as a "Non-Lawyer Assistant" Under TDRPC 5.03 
+
+ 
+
+Under the TDRPC, the Retained.Legal AI platform must be treated as a sophisticated 
+"non-lawyer assistant." Rule 5.03 mandates that a lawyer with direct supervisory 
+authority over a non-lawyer "shall make reasonable efforts to ensure that the person's 
+conduct is compatible with the professional obligations of the lawyer".7 Comment 1 to 
+Rule 5.03 further clarifies that lawyers must provide such assistants with "appropriate 
+instruction and supervision concerning the ethical aspects of their employment, 
+particularly regarding the obligation not to disclose information relating to 
+representation of the client, and should be responsible for their work product".7 
+
+This duty of supervision is inextricably linked with the duty of technological 
+competence, which was recently clarified in Texas Professional Ethics Committee 
+Opinion 705 regarding the use of generative AI.9 Opinion 705 establishes that lawyers 
+
+
+who choose to use AI tools must have a reasonable understanding of the technology, 
+including its capabilities, limitations, and associated risks, such as the potential for 
+generating inaccurate information ("hallucinations").9 
+
+The firm's supervision of its AI "assistant" under Rule 5.03 therefore requires ensuring 
+the AI's conduct aligns with the firm's core professional obligations, the most critical 
+of which is confidentiality under TDRPC 1.05. If the AI vendor's underlying technology 
+or terms of service permit the use of client data to train its general models, then the 
+AI's conduct is fundamentally incompatible with the lawyer's duty of confidentiality. 
+This transforms the process of AI vendor selection from a mere business or technical 
+decision into a non-delegable ethical duty. A failure to conduct rigorous due diligence 
+on the vendor's data security and privacy policies would constitute a direct breach of 
+the supervisory duty under Rule 5.03. Using a public, off-the-shelf AI tool whose 
+terms allow for data retention and model training would be a per se violation of this 
+duty. 
+
+Recommendation: The firm must develop and adhere to a formal AI Vendor Vetting 
+Protocol. This protocol, guided by the principles of Opinion 705, must verify and 
+document the vendor's data security architecture, confidentiality safeguards, and, 
+most importantly, its ability to contractually and technically guarantee a 
+zero-data-retention (ZDR) policy for all user inputs and outputs processed through 
+the platform's API.10 
+
+ 
+
+1.4 Establishing Guardrails to Prevent the Unauthorized Practice of Law (UPL) 
+
+ 
+
+Texas law defines the "practice of law" broadly, encompassing not only court 
+appearances but also any "service rendered out of court, including the giving of 
+advice or the rendering of any service requiring the use of legal skill or knowledge".14 
+Engaging in UPL can result in criminal penalties, including a Class A misdemeanor for 
+a first offense and a third-degree felony for subsequent offenses.16 While statutes 
+provide a safe harbor for the sale of legal forms or software when accompanied by 
+clear disclaimers that they are not a substitute for legal advice 14, the Retained.Legal 
+platform operates in a more complex space. 
+
+The AI tool will generate text that is designed to look and feel like bespoke legal 
+analysis, which could easily be perceived as "legal advice." The platform's primary 
+defense against a UPL claim is its core structure: the service is provided by a licensed 
+
+
+Texas law firm operating under a formal retainer agreement. The argument is that the 
+firm is the provider of the service, and the AI is merely a tool being used by the client 
+under the firm's supervision, consistent with Rule 5.03. 
+
+However, this structural shield is only effective if the firm consistently and aggressively 
+disclaims that the AI's raw, un-reviewed output constitutes "legal advice." Opinion 705 
+makes it clear that lawyers are ultimately responsible for any AI-generated content 
+used in their practice and cannot blindly rely on its accuracy.9 If the platform's 
+interface or marketing materials suggest that the AI's output is a finished, reliable 
+legal product, the firm could be accused of either providing incompetent advice (a 
+violation of Rule 1.01) or aiding its AI "assistant" in the unauthorized practice of law. 
+The disclaimers must therefore be absolute, unavoidable, and omnipresent 
+throughout the user experience. 
+
+Recommendation: Every user interface element that displays AI-generated content 
+must be accompanied by a conspicuous and unavoidable disclaimer. This disclaimer 
+should state, in substance: "This is an AI-generated draft provided for research 
+purposes only under your limited-scope engagement. It is not legal advice. This 
+content has not been reviewed by a human attorney and may contain significant 
+inaccuracies or 'hallucinations.' Legal advice can only be provided by a firm attorney 
+after you formally engage the firm for a manual review." 
+
+ 
+
+Section 2: Preserving Privilege and Confidentiality in an AI-Driven Ecosystem 
+
+ 
+
+The central value proposition of Retained.Legal is the creation of a privileged space 
+for legal self-discovery. This section details the legal doctrines underpinning this claim 
+and the critical measures required to protect it from waiver. 
+
+ 
+
+2.1 The Dual Shields: Attorney-Client Privilege and the Work-Product Doctrine 
+
+ 
+
+The platform's architecture is designed to invoke two distinct but related legal protections. 
+
+First, the attorney-client privilege, governed in Texas by Rule of Evidence 503, protects 
+confidential communications made between privileged persons (the client and the lawyer or 
+the lawyer's representative) for the purpose of facilitating the rendition of professional legal 
+services.20 The "Technically Limited Retainer" is the mechanism that establishes the client 
+
+
+and law firm as "privileged persons," and the client's use of the platform to research a legal 
+issue constitutes a communication for the purpose of obtaining legal services. 
+
+Second, the work-product doctrine protects materials prepared by or for a party or 
+its representative in anticipation of litigation. This protection is particularly strong for 
+"opinion work product," which encompasses an attorney's mental impressions, 
+conclusions, opinions, or legal theories.22 The AI-generated outputs and, critically, the 
+user's inputs (prompts) fall squarely within this definition, as they are created for the 
+express purpose of evaluating a potential legal claim. 
+
+A powerful and favorable legal analogy emerges from recent federal case law. In 
+Tremblay v. OpenAI, Inc., a federal court in California held that prompts crafted by 
+counsel to interrogate an AI system were not merely factual inquiries but constituted 
+highly protected opinion work product.22 The court reasoned that the prompts 
+revealed counsel's "mental impressions and opinions about how to interrogate 
+ChatGPT" to build their case.22 By direct extension, a Retained.Legal user's prompts, 
+which are formulated under the protective umbrella of a limited retainer to investigate 
+a legal problem, should be afforded the same protection. These prompts are not 
+random queries; they are the digital embodiment of the user's strategic thinking, legal 
+theories, and factual priorities regarding their potential case. This classification is a 
+vital defensive argument against any future attempt to subpoena user data. 
+
+Recommendation: The Terms of Service must contain an explicit 
+"Privilege-Preservation Clause." This clause will affirmatively state that the parties 
+agree and intend that all user inputs, AI outputs, and other data generated through 
+the platform are confidential attorney-client communications and attorney work 
+product prepared in anticipation of potential litigation. 
+
+ 
+
+2.2 Mitigating Waiver Risk: Third-Party AI, Data Policies, and the Altman Dilemma 
+
+ 
+
+The most significant threat to the platform's privilege claim is the doctrine of waiver. 
+The voluntary disclosure of a confidential communication to a third party generally 
+waives the attorney-client privilege.21 Since Retained.Legal utilizes a third-party AI 
+provider, every user interaction risks being a waiver event unless properly structured. 
+
+The default legal landscape was starkly illuminated by public statements from OpenAI 
+CEO Sam Altman. He confirmed that conversations with consumer-facing AI tools like 
+ChatGPT are not legally privileged and that OpenAI could be required to produce user 
+
+
+data in response to a lawsuit or subpoena.24 This "Altman Dilemma" underscores 
+precisely why the Retained.Legal model—which interposes a law firm between the 
+user and the AI—is necessary to even attempt a claim of privilege. 
+
+The risk of waiver can be mitigated, but only through a combination of contractual and 
+technical controls. The third-party AI provider must be contractually bound to act as 
+an agent of the law firm, with an explicit duty to maintain the confidentiality of all data. 
+This is analogous to a law firm using a third-party copy service or cloud computing 
+provider, which Texas ethics opinions have permitted so long as the lawyer is 
+reasonably confident the provider will protect the information.11 
+
+However, a contractual promise is not enough. The technical implementation of the 
+service is what a court will ultimately scrutinize. Opinion 705's duty of technological 
+competence requires lawyers to understand, to a reasonable degree, how the 
+technology they use actually works.11 Modern AI vendors offer different tiers of 
+service. For example, OpenAI's business and API policies, effective March 1, 2023, 
+state that data submitted via the API is not used for model training by default, and 
+qualifying organizations can contract for a Zero Data Retention (ZDR) policy.29 The 
+integrity of the privilege claim for every user on the platform hinges on the firm 
+correctly contracting for and implementing these technical safeguards. A failure in API 
+configuration would be a breach of the duty of technological competence, and that 
+single act of negligence could be deemed a waiver of privilege for the entire user 
+base. 
+
+Recommendation: The firm must execute an enterprise-level agreement with its AI 
+provider that contractually guarantees confidentiality and provides for a Zero Data 
+Retention (ZDR) policy. The platform's technical architecture must exclusively use the 
+vendor's secure API endpoints that enforce this ZDR policy. The firm's technical 
+leadership must maintain contemporaneous documentation proving that this 
+configuration is, and has always been, active. 
+
+ 
+
+2.3 Analysis of Emerging Case Law on AI and Discovery 
+
+ 
+
+The legal landscape governing AI is nascent and in a state of rapid flux, with no 
+precedent directly addressing the Retained.Legal model. The firm must therefore 
+operate proactively, building its legal defense based on analogous rulings and 
+anticipating future challenges. 
+
+
+● Work Product and Prompts: As established, Tremblay v. OpenAI provides the 
+strongest affirmative argument, classifying attorney-crafted AI prompts as opinion 
+work product.22 This should be the central pillar of any argument to quash a 
+subpoena for user inputs. 
+● Subpoenas and Data Retention: News reports surrounding the copyright lawsuit 
+in The New York Times Co. v. Microsoft Corp. & OpenAI, Inc. reveal that discovery 
+battles are already being fought over access to user chat logs, with courts being 
+asked to compel AI companies to preserve and produce vast amounts of user 
+data.32 This demonstrates that the threat of subpoenas is not theoretical; it is an 
+active and present danger that necessitates a carefully considered data retention 
+policy. 
+● Judicial Scrutiny of Technology: In a separate line of copyright cases, including 
+Bartz v. Anthropic and Kadrey v. Meta, federal courts have shown a willingness to 
+delve deeply into the technical mechanics of how AI models are trained and 
+operate to adjudicate claims of fair use.35 This judicial trend suggests that a court 
+examining a privilege claim would not simply accept the firm's assertions at face 
+value but would likely demand evidence regarding the platform's data flows, API 
+configurations, and vendor security protocols. 
+
+
+The firm cannot afford to be reactive. It must operate from its inception under the 
+assumption that its privilege claims will be challenged and its technical architecture 
+will be scrutinized. A proactive, defense-in-depth strategy is required, involving 
+meticulous documentation of every decision related to technology, security, and user 
+disclosures. 
+
+Recommendation: The firm should create and maintain an internal "Privilege 
+Preservation Memorandum." This confidential, work-product-protected document 
+should detail the firm's comprehensive legal theory for asserting privilege and 
+work-product protection for all platform data. It must synthesize all relevant Texas 
+rules (TDRPC 1.02, 1.05, 5.03), ethics opinions (611, 705), and analogous case law 
+(Tremblay, etc.). This memo should be a living document, updated quarterly to reflect 
+new judicial rulings and regulatory guidance. 
+
+ 
+
+Section 3: Conflict of Interest Protocols for a High-Volume Platform 
+
+ 
+
+Establishing an attorney-client relationship, even one of limited scope, triggers the full 
+force of a law firm's ethical duties regarding conflicts of interest. For a high-volume, 
+
+
+automated platform, managing these duties at scale presents a significant operational 
+challenge. 
+
+ 
+
+3.1 Automated Conflict Screening: System Design and Best Practices 
+
+ 
+
+A law firm is ethically obligated to implement reasonable procedures to identify 
+conflicts with current and former clients under TDRPC 1.06 and 1.09.39 Given the 
+anticipated volume of users on the Retained.Legal platform, this process must be 
+automated. 
+
+Drawing on established best practices in legal technology, the conflict screening 
+system must be a mandatory part of the user intake process.41 The system must 
+collect comprehensive data from the prospective user, including their full legal name, 
+any known aliases or former names, associated business entities, and, most 
+importantly, the full names of all potential adverse parties related to the matter they 
+intend to research. This intake data must then be automatically cross-referenced 
+against a centralized, comprehensive firm database that includes all current and 
+former clients of the traditional law practice as well as every user who has ever 
+registered for the Retained.Legal platform. The search algorithm should employ 
+advanced techniques, such as phonetic ("sound-alike") matching and wildcard 
+searches, to prevent simple misspellings from causing a potentially catastrophic 
+missed conflict.41 
+
+While automation is necessary for screening, human judgment is indispensable for 
+resolution. If the automated system flags a potential conflict—for example, a new user 
+lists a current, major firm client as an adverse party—the system cannot be permitted 
+to resolve the issue on its own. It cannot, for instance, automatically present a waiver 
+to the user for acceptance. Such an automated action would violate the lawyer's 
+non-delegable duty to personally assess the nature of the conflict, determine if it is 
+"consentable" under the rules, and conduct an adequate consultation before seeking 
+a waiver.40 The automated system's role must be strictly limited to that of a screening 
+tool; the final analysis and resolution of any identified conflict must be handled by a 
+designated firm attorney. 
+
+Recommendation: The conflict check must be designed as a mandatory, blocking 
+step in the user registration workflow. If the system identifies a potential conflict, the 
+user's registration must be immediately suspended and flagged for manual review by 
+
+
+a designated conflict resolution attorney or committee within the firm. The system's 
+architecture must prevent the user from proceeding with the registration or agreeing 
+to any form of waiver until a human attorney has investigated the potential conflict 
+and provided explicit approval to proceed. 
+
+ 
+
+3.2 The Law and Strategy of Advance Conflict Waivers in Texas 
+
+ 
+
+Given the high-volume, low-touch nature of the platform, it is operationally desirable 
+to obtain an advance waiver of future conflicts from users at the time of engagement. 
+TDRPC 1.06 and 1.09 permit clients to waive conflicts, provided they give "informed 
+consent".39 The enforceability of an 
+
+advance waiver—one that asks a client to consent to future, as-yet-unknown 
+conflicts—is a more complex question. 
+
+While Texas ethics opinions on this specific issue are limited 44, a 2011 case from the 
+U.S. District Court for the Northern District of Texas provides a strong and persuasive 
+guide.45 In 
+
+Galderma Laboratories, L.P. v. Actavis Mid Atlantic LLC, the court upheld a broad 
+advance conflict waiver against a challenge from a former client. The court's decision 
+turned on two key factors: the sophistication of the client (a large corporation with its 
+own in-house counsel) and the adequacy of the disclosure in the waiver itself. The 
+court found the waiver to be enforceable because it clearly explained (1) the course of 
+conduct (specifying when the firm could and could not accept adverse matters), (2) 
+the material risks (that the firm could represent clients adverse to them), and (3) the 
+available alternatives (the client was free to retain other counsel).45 
+
+This precedent must be applied with extreme caution to the Retained.Legal user base. 
+The client in Galderma was the epitome of a sophisticated user of legal services. The 
+users of a self-help legal platform, by contrast, must be presumed to be legally 
+unsophisticated individuals who are likely acting without the benefit of independent 
+counsel. This fundamental difference in sophistication means the firm cannot rely on a 
+broad, generic, or legalistic advance waiver. As guidance from the ABA and other 
+jurisdictions makes clear, the enforceability of an advance waiver is directly 
+proportional to the client's ability to understand the rights they are waiving.46 
+
+For an advance waiver to be effective for a Retained.Legal user, it must be narrowly 
+
+
+tailored to a specific, understandable scenario and written in exceptionally clear, 
+simple language. A dense paragraph of legalese is unlikely to be upheld as 
+constituting "informed consent" for this audience. 
+
+Recommendation: The firm should draft a "plain English" advance conflict waiver. 
+Instead of seeking a blanket waiver for all future conflicts, the provision should be 
+limited to the most likely and defensible scenario. For example: "Because our law firm 
+is only representing you for the limited purpose of providing this secure research tool, 
+you agree that we can represent other clients, including in lawsuits or deals that are 
+against your interests. However, we will never do this if the other client's case is 
+substantially related to the specific legal issue you are researching on this platform. 
+We will always protect your confidential information and will build an ethical wall to 
+ensure the lawyers working against you never see your private data." This narrower 
+scope is far more likely to be deemed enforceable for an unsophisticated user. 
+
+ 
+
+Section 4: Operational Integrity and Contractual Fortification 
+
+ 
+
+This section translates the preceding legal and ethical analysis into concrete 
+operational protocols, contractual clauses, and technical safeguards. It draws lessons 
+from existing online legal platforms and established cybersecurity standards to build a 
+resilient and defensible operational model. 
+
+ 
+
+4.1 Market Analogues: Strategic Insights from Rocket Lawyer & LegalZoom's 
+Disclaimers 
+
+ 
+
+The business models of established online legal service providers like LegalZoom and 
+Rocket Lawyer are built upon a foundation of aggressive and consistent disclaimers. 
+Their Terms of Service are meticulously crafted to negate the formation of an 
+attorney-client relationship and to deny the provision of legal advice.49 Users are 
+repeatedly forced to acknowledge that "I am representing myself," that "no 
+attorney-client relationship or privilege is created," and that the platform's tools are 
+"not a substitute for the advice or services of an attorney".50 
+
+Rocket Lawyer's terms for its "Rocket Copilot" AI tool are particularly instructive for 
+
+
+Retained.Legal. They explicitly state that the AI is "experimental and may give 
+inaccurate information," that communications with the AI are "not protected as 
+privileged communications," and that any outputs like proposed business names are 
+"not legally vetted".52 These disclaimers are designed to insulate the company from 
+liability for the AI's inherent fallibility. 
+
+Retained.Legal must adopt a sophisticated hybrid strategy. It must fully embrace the 
+disclaimers used by its competitors regarding the fallibility of the AI tool itself. This is 
+essential for managing malpractice risk and adhering to the duty of competence 
+under Opinion 705, which warns against blind reliance on AI outputs.9 However, the 
+platform must simultaneously and fundamentally 
+
+reject their core premise regarding the attorney-client relationship. The TOS must 
+pivot from their model to affirmatively state that use of the platform does create a 
+limited attorney-client relationship for the specific purpose of establishing privilege. 
+This creates a necessary duality that must be navigated with extreme clarity in the 
+TOS: "We are your lawyers for the limited purpose of creating a confidential space, 
+but this AI tool we are providing you is not a lawyer and is not giving you legal advice." 
+
+Recommendation: The TOS drafting team should create a "Duality Chart." One 
+column will list the necessary, competitor-inspired disclaimers about AI inaccuracy, 
+lack of guarantees, and the need for independent verification. The other column will 
+list the unique, affirmative statements Retained.Legal must make about the formation 
+of a limited attorney-client relationship and the intent to create privilege. The final TOS 
+must integrate both sets of statements logically and without contradiction. 
+
+ 
+
+4.2 Technical Safeguards: Implementing a Security Framework (NIST & ISO 27001) 
+
+ 
+
+The ethical mandate to take "reasonable steps" to protect client confidential 
+information (TDRPC 1.05) is not an abstract concept in the digital realm.11 "Reasonable 
+steps" are defined by established, industry-standard cybersecurity frameworks. A 
+failure to adhere to these standards could be presented as evidence of professional 
+negligence. 
+
+Recognized frameworks provide a structured approach to security. The National 
+Institute of Standards and Technology (NIST) Cybersecurity Framework (CSF) offers a 
+high-level strategic structure organized around five core functions: Identify, Protect, 
+
+
+Detect, Respond, and Recover.55 For more granular controls applicable to a SaaS 
+platform, standards like ISO 27001 and SOC 2 are the industry benchmarks, providing 
+specific guidance on controls for access management, data encryption, incident 
+response, and vendor management.58 NIST Special Publication 800-53, while 
+designed for federal systems, is considered a gold standard for its comprehensive 
+catalog of security and privacy controls and is highly relevant for any platform 
+handling sensitive data.62 
+
+Adherence to such a framework is more than just good IT hygiene; it is the firm's 
+primary evidence that it has met its ethical duties of care and technological 
+competence. If the platform's privilege claim is ever challenged on the grounds that 
+the firm was negligent in protecting user data, demonstrating compliance with a 
+framework like NIST and possessing a certification like SOC 2 Type II transforms the 
+subjective standard of "reasonable steps" into an objective, auditable, and defensible 
+benchmark. It provides a powerful, affirmative defense against a claim of negligent 
+waiver of privilege. 
+
+Recommendation: The firm should formally adopt the NIST Cybersecurity Framework 
+as its governing security policy. Furthermore, it should contractually require all critical 
+third-party vendors, especially the AI provider, to maintain and provide proof of a 
+current SOC 2 Type II attestation or ISO 27001 certification. These security 
+commitments should be summarized in the TOS's data security section to build user 
+trust and demonstrate the firm's diligence. 
+
+ 
+
+4.3 Data Governance: Retention Policies and Audit Trail Requirements 
+
+ 
+
+A robust data governance policy is critical for both compliance and risk management. 
+Under Texas rules, there is no mandated retention period for general client files, unlike 
+the five-year requirement for trust account records under TDRPC 1.14(a).64 However, 
+the duty of confidentiality is perpetual, and a lawyer may not destroy a file if doing so 
+could prejudice the former client's interests.64 A written, consistently applied file 
+retention policy is a recognized best practice.65 
+
+For a technology platform, this policy must also encompass system audit trails. 
+Security and compliance best practices mandate the creation of audit trails that are 
+chronological, immutable, and detailed. These logs must capture all significant events, 
+including user logins (both successful and failed), access to data, data modification or 
+
+
+deletion, and administrative actions, with each entry containing a precise timestamp, 
+user ID, and source IP address.66 
+
+In the context of privilege, a minimalist data retention policy for user-generated 
+content is the most defensible strategy. The longer sensitive data like user prompts 
+and AI outputs are stored, the greater the risk of a data breach or a successful 
+subpoena compelling their production. The discovery disputes in the New York Times 
+v. OpenAI litigation highlight this very risk.33 By adopting the shortest defensible 
+retention period, the firm minimizes its "attack surface" and the volume of data 
+subject to legal process. A policy stating that all user-generated content is 
+permanently deleted from active systems 30 days after a user's subscription 
+terminates would significantly mitigate this risk. It aligns with the data minimization 
+principle and could render future discovery requests moot. The system's audit trails 
+(metadata about access, not the content itself) should be retained for a longer period 
+to meet regulatory requirements and for security forensic purposes. 
+
+Recommendation: The firm must implement a bifurcated data retention policy. 
+
+● User-Generated Content (Prompts, AI Outputs, Uploaded Documents): This 
+data should be subject to a strict and short retention policy, such as permanent 
+deletion within 30 days following the termination of the user's subscription. This 
+policy must be clearly and conspicuously communicated to the user in the TOS. 
+● System Audit Trails (Access Logs, Metadata): This non-content data should be 
+retained for a longer period, such as five years, to comply with the spirit of TDRPC 
+1.14 and to enable security incident investigation. 
+
+
+ 
+
+Table 4.1: Cybersecurity Control Mapping for Privilege Preservation 
+
+ 
+
+The following table maps the firm's ethical obligations to the high-level functions of 
+the NIST Cybersecurity Framework and translates them into specific, auditable 
+controls for the Retained.Legal platform. This provides an actionable guide for 
+ensuring the platform is "secure by design" in a way that directly supports its legal 
+and ethical foundations. 
+
+ 
+
+NIST CSF Function 
+
+Ethical Obligation 
+(TDRPC) 
+
+Retained.Legal 
+Platform Control 
+
+Source(s) 
+
+
+
+
+Identify (ID) 
+
+Competence (1.01), 
+Supervision (5.03) 
+
+Maintain a complete 
+inventory of all data 
+assets, including user 
+inputs, AI outputs, 
+and metadata. 
+Classify all 
+user-generated 
+content as "Highly 
+Confidential/Privilege 
+d." 
+
+56 
+
+Protect (PR) 
+
+Confidentiality (1.05), 
+Competence (1.01) 
+
+PR.AC: Implement 
+strict Role-Based 
+Access Control 
+(RBAC) ensuring only 
+the specific user can 
+access their data. 
+Firm personnel 
+access requires 
+explicit user consent 
+or a documented 
+support ticket and is 
+logged. 
+
+56 
+
+ 
+
+ 
+
+PR.DS: Mandate 
+end-to-end 
+encryption (TLS 1.2+) 
+for all data in transit. 
+Use strong 
+encryption (AES-256) 
+for all data at rest. 
+
+58 
+
+ 
+
+ 
+
+PR.DS: Integrate with 
+AI vendor via API 
+using Zero Data 
+Retention (ZDR) or 
+equivalent, 
+contractually 
+prohibiting vendor 
+from training on or 
+storing user 
+inputs/outputs. 
+
+11 
+
+Detect (DE) 
+
+Supervision (5.03), 
+Competence (1.01) 
+
+DE.CM: Implement 
+continuous security 
+
+56 
+
+
+
+
+monitoring of all 
+platform 
+components. Log and 
+alert on all 
+anomalous access 
+attempts to user 
+data. 
+
+Respond (RS) 
+
+Competence (1.01), 
+Communication 
+(1.03) 
+
+Develop and test a 
+formal Incident 
+Response Plan 
+specifically for a 
+suspected breach of 
+privileged data, 
+including protocols 
+for notifying affected 
+users. 
+
+56 
+
+Recover (RC) 
+
+Competence (1.01) 
+
+Maintain secure, 
+encrypted, and 
+segregated backups 
+of platform 
+configuration and 
+non-privileged 
+system data (not user 
+content beyond the 
+retention period). 
+
+56 
+
+
+
+ 
+
+Part II: Annotated End-User Terms of Service (TOS) 
+
+ 
+
+ 
+
+1. Introduction & Acceptance of Terms 
+
+ 
+
+Provision: 
+
+"Welcome to Retained.Legal, a platform owned and operated by [Law Firm Name], a Texas law 
+firm (the "Firm," "we," or "us"). These Terms of Service ("Terms") govern your access to and 
+use of our AI-powered legal research platform (the "Platform"). 
+
+Acknowledgement of Limited Legal Representation: By clicking "I Agree," creating 
+
+
+an account, and paying the required fee, you are not merely purchasing a software 
+license. You are entering into a formal, limited-scope attorney-client relationship with 
+the Firm, governed by the Texas Disciplinary Rules of Professional Conduct. The sole 
+purpose of this relationship is to provide a legally privileged environment for your use 
+of the Platform, as detailed in Section 2. Please read these Terms carefully. If you do 
+not agree to be bound by these Terms, you may not access or use the Platform." 
+
+Annotation: 
+
+● Why it is needed: This clause immediately distinguishes Retained.Legal from all 
+other online legal platforms like LegalZoom or Rocket Lawyer. Instead of 
+disclaiming an attorney-client relationship, it affirmatively establishes one from 
+the outset. 
+● How it mitigates risk: This provision is the legal and ethical cornerstone of the 
+entire service. It is the foundational act that allows the Firm to assert 
+attorney-client privilege over user activities on the Platform. By requiring an 
+explicit acknowledgment, it creates evidence of the user's intent to enter into this 
+specific type of relationship for the purpose of seeking legal services, a key 
+element for establishing privilege.21 
+● Modification from standard SaaS TOS: A standard SaaS TOS explicitly disclaims 
+any fiduciary or special relationship. This provision does the exact opposite, 
+making it a bespoke and critical modification. 
+
+
+ 
+
+2. Definition and Scope of the "Technically Limited Retainer" 
+
+ 
+
+Provision: 
+
+"Upon acceptance of these Terms and payment of the Privilege Establishment Fee, you are 
+retaining the Firm on a 'Technically Limited Retainer.' The scope of our legal representation 
+under this retainer is strictly and exclusively limited to the following service: 
+
+● Providing you with access to the Platform, a secure and confidential environment 
+intended to be protected by the attorney-client privilege, for you to conduct your 
+own self-directed legal research and analysis using our AI-powered tools. 
+
+
+Services Expressly Excluded from Scope: This retainer DOES NOT include: 
+
+● The provision of legal advice, recommendations, or opinions by the Firm or its 
+attorneys; 
+● Review, analysis, or evaluation by any human attorney of the information you input 
+
+
+
+or the content the AI generates; 
+● Any guarantee of the accuracy, completeness, or legal sufficiency of the 
+AI-generated content; 
+● Representation of you in any negotiation, dispute, litigation, or any other legal 
+matter with any third party; 
+● Communication with any third party on your behalf. 
+
+
+Any services outside this limited scope, such as requesting a human attorney to 
+review your work, require a new and separate engagement agreement with the Firm, 
+which will be subject to a separate fee." 
+
+Annotation: 
+
+● Why it is needed: This clause is required to comply with TDRPC 1.02(b), which 
+permits limiting the scope of representation only with the client's informed 
+consent after consultation.1 
+● How it mitigates risk: This provision manages both malpractice risk and client 
+expectations. By clearly delineating the boundaries of the representation, it 
+prevents "scope creep" and protects the Firm from claims that it failed to provide 
+services it never intended to offer. The explicit list of excluded services is crucial 
+for demonstrating that the user's consent was "informed".3 It creates a clear line 
+between the "self-help" phase and any potential future full-service 
+representation. 
+● Modification from standard SaaS TOS: A standard SaaS TOS defines the scope 
+of a software service. This provision defines the scope of a legal service, a 
+fundamental and necessary departure. 
+
+
+ 
+
+3. Attorney-Client Privilege and Work-Product Protection 
+
+ 
+
+Provision: 
+
+"The Firm and you (the "Client") agree and intend that your use of the Platform under the 
+Technically Limited Retainer is for the purpose of facilitating the rendition of legal services. 
+Therefore, all information you enter into the Platform (including all prompts, questions, and 
+uploaded documents, collectively "User Inputs") and all content generated by the Platform in 
+response ("AI Outputs") are intended to be confidential communications protected from 
+disclosure by the attorney-client privilege and the attorney work-product doctrine under 
+Texas law." 
+
+Annotation: 
+
+
+● Why it is needed: This clause memorializes the Platform's core value proposition 
+and is essential evidence of the parties' intent to create and maintain 
+confidentiality. Intent is a key element for a court to uphold a claim of privilege. 
+● How it mitigates risk: In the event of a subpoena or discovery request for user 
+data, this provision will be the Firm's first line of defense. It establishes a 
+contractual basis for the privilege claim. By specifically mentioning both privilege 
+and the work-product doctrine, it invokes the dual shields of protection. This 
+language is designed to support the argument that user prompts are not mere 
+data but are akin to opinion work product, reflecting the user's mental 
+impressions and legal theories, as suggested by analogous case law.22 
+● Modification from standard SaaS TOS: This provision is entirely bespoke. 
+Standard SaaS platforms typically grant themselves broad rights to use customer 
+data and make no claims of legal privilege. 
+
+
+ 
+
+4. CRITICAL DISCLAIMERS REGARDING AI-GENERATED CONTENT 
+
+ 
+
+Provision: 
+
+"YOU ACKNOWLEDGE AND AGREE TO THE FOLLOWING: 
+
+● THE AI IS NOT A LAWYER. The Platform's AI is a software tool. It is not a licensed 
+attorney and cannot provide legal advice. Communications with the AI are not a 
+substitute for consultation with a qualified human attorney. 
+● AI OUTPUTS ARE NOT LEGAL ADVICE. The content generated by the AI is for 
+informational and research purposes only. It is not legal advice from the Firm and 
+has not been reviewed or approved by a human attorney. You must not rely on AI 
+Outputs as legal advice. 
+● RISK OF INACCURACIES AND 'HALLUCINATIONS'. Generative AI is an 
+emerging technology that can and does produce inaccurate, incomplete, or 
+outdated information. The AI Outputs may contain fictitious legal citations or 
+misstate the law. 
+● YOU ARE RESPONSIBLE FOR VERIFICATION. You are solely responsible for 
+independently verifying the accuracy and applicability of all AI Outputs through 
+independent research or by retaining a qualified attorney." 
+
+
+Annotation: 
+
+● Why it is needed: These disclaimers are ethically mandated by the duties of 
+competence (TDRPC 1.01) and supervision (TDRPC 5.03), as interpreted by Texas 
+
+
+
+Ethics Opinion 705.9 The Firm must ensure the client is not misled about the 
+capabilities and limitations of the AI tool. 
+● How it mitigates risk: This is the Firm's primary shield against malpractice claims 
+based on flawed AI output. By placing the burden of verification squarely on the 
+user, the Firm mitigates liability for the AI's inherent unreliability. This language is 
+modeled on the best practices of existing platforms like Rocket Lawyer's "Rocket 
+Copilot," which clearly disclaim responsibility for AI errors.52 The conspicuous, 
+all-caps formatting is designed to defeat any argument that the disclaimers were 
+not clear and prominent. 
+● Modification from standard SaaS TOS: While all software has disclaimers, these 
+are specifically tailored to the unique risks of generative AI in a legal context, 
+using terminology ("hallucinations") that has become common in judicial opinions 
+on the matter. 
+
+
+ 
+
+5. Fee Structure: The "Privilege Establishment Fee" 
+
+ 
+
+Provision: 
+
+"In consideration for the Technically Limited Retainer, you agree to pay the fee presented at 
+the time of purchase (the "Privilege Establishment Fee"). This is an earned-upon-receipt flat 
+fee. It compensates the Firm for the discrete and fully-rendered legal service of establishing 
+the privileged attorney-client relationship and providing you with immediate access to the 
+secure Platform. This fee is not an advance for any future legal services and is not a 'retainer' 
+for the Firm's general availability." 
+
+Annotation: 
+
+● Why it is needed: This provision is meticulously crafted to comply with Texas 
+Ethics Opinion 611 and TDRPC 1.14 concerning legal fees.4 
+● How it mitigates risk: By defining the fee as an "earned-upon-receipt flat fee" 
+for a service that is delivered immediately and in its entirety (the creation of the 
+privileged space), this clause provides the justification for depositing the fee into 
+the Firm's operating account rather than a client trust account. It explicitly 
+disavows the characteristics of a "true retainer" (for availability) or an advance 
+payment, thereby avoiding the primary ethical traps identified in Opinion 611. 
+● Modification from standard SaaS TOS: A standard SaaS TOS simply describes a 
+subscription fee. This provision characterizes the fee as payment for a specific 
+legal service to meet strict ethical requirements. 
+
+
+
+ 
+
+6. Conflicts of Interest and Advance Waiver 
+
+ 
+
+Provision: 
+
+"To uphold our ethical duties, the Firm must perform a conflict of interest check before 
+establishing a relationship with you. You must provide the full legal names of all persons or 
+companies who are adverse to you in the matter you intend to research. The Firm may decline 
+the representation if a conflict exists that cannot be resolved. 
+
+Advance Consent to Future Conflicts: The Firm represents many clients. Because our 
+representation of you is strictly limited to providing this automated research Platform, a 
+conflict is unlikely to arise. However, you agree that the Firm may represent other current or 
+future clients, including in litigation or transactions directly adverse to you, with the following 
+strict limitations: 
+
+(a) The other client's matter must not be the same as or substantially related to the specific 
+legal issue(s) you research using the Platform; and 
+
+(b) The Firm will implement an ethical wall to ensure that no confidential information obtained 
+from your use of the Platform is accessible to or used by the attorneys representing the 
+adverse client. 
+
+By agreeing to these Terms, you provide your informed consent to this limited future 
+waiver." 
+
+Annotation: 
+
+● Why it is needed: This clause implements the Firm's ethical duties under TDRPC 
+1.06 and 1.09 to screen for and manage conflicts of interest.39 
+● How it mitigates risk: The mandatory conflict check prevents the Firm from 
+inadvertently creating impermissible conflicts. The advance waiver is designed to 
+be enforceable against a presumably unsophisticated user by being narrow and 
+specific, rather than broad and open-ended. It is modeled on the principles of the 
+Galderma case but adapted for a lay audience.45 It clearly defines the "course of 
+conduct" (adverse representation is allowed only in unrelated matters with an 
+ethical wall) and the risks, making the user's consent more likely to be deemed 
+"informed." 
+● Modification from standard SaaS TOS: This provision is entirely unique to a 
+legal service and has no analogue in a standard software agreement. 
+
+
+ 
+
+7. Data Security, Confidentiality, and User Responsibilities 
+
+
+ 
+
+Provision: 
+
+"The Firm is committed to protecting your confidential information. We employ administrative, 
+physical, and technical safeguards designed to protect your data, consistent with 
+industry-standard frameworks such as the NIST Cybersecurity Framework. These measures 
+include end-to-end data encryption and the use of third-party AI service providers who are 
+contractually and technically bound not to retain or use your User Inputs or AI Outputs for any 
+other purpose. 
+
+You are responsible for maintaining the confidentiality of your account credentials. 
+You agree to notify the Firm immediately of any unauthorized use of your account." 
+
+Annotation: 
+
+● Why it is needed: This provision provides transparency to the user and 
+documents the Firm's compliance with its ethical duty to take "reasonable steps" 
+to safeguard client data under TDRPC 1.05 and Opinion 705.9 
+● How it mitigates risk: By explicitly stating its adherence to recognized 
+cybersecurity standards 55 and its use of secure, non-retentive AI vendors 29, the 
+Firm creates a strong evidentiary record of its diligence. This record is a key 
+defense against any future claim that it negligently waived privilege. Assigning 
+responsibility for credential security to the user also introduces a potential 
+contributory negligence defense if a breach is caused by user error. 
+● Modification from standard SaaS TOS: While all SaaS TOS have a security 
+clause, this one is strengthened by linking the technical measures directly to the 
+Firm's professional ethical obligations of confidentiality and technological 
+competence. 
+
+
+ 
+
+8. Data Retention and Destruction Policy 
+
+ 
+
+Provision: 
+
+"Your User Inputs and AI Outputs will remain accessible to you through your account for the 
+duration of your active subscription. Upon the termination or expiration of your subscription, 
+all of your User Inputs and AI Outputs will be scheduled for permanent deletion from our 
+active systems. This deletion process will be completed within thirty (30) days of termination. 
+This policy does not apply to data you have chosen to transfer to the Firm as part of a 
+separate, full-service engagement. We may retain non-content system audit logs for a longer 
+period for security and compliance purposes." 
+
+
+Annotation: 
+
+● Why it is needed: A clear, written data retention policy is a best practice for law 
+firms and technology companies.65 
+● How it mitigates risk: This "minimalist" data retention policy is a key strategic 
+defense. By retaining sensitive user content for the shortest defensible period, 
+the Firm dramatically reduces its risk profile in the event of a data breach or a 
+subpoena. As seen in the NYT v. OpenAI discovery disputes, data that does not 
+exist cannot be produced.33 This policy minimizes the amount of discoverable 
+information the Firm holds at any given time, thereby strengthening the practical 
+application of the privilege. 
+● Modification from standard SaaS TOS: Many SaaS platforms retain user data 
+indefinitely to encourage re-subscription. This policy deliberately does the 
+opposite, prioritizing legal risk mitigation over commercial data retention 
+strategies. 
+
+
+ 
+
+9. "Tagging In" the Firm: Transitioning to Full Representation 
+
+ 
+
+Provision: 
+
+"The Platform may allow you to request that a Firm attorney review your self-generated 
+research and work product. Submitting such a request constitutes an inquiry for new, 
+full-service legal representation. This service is outside the scope of the Technically Limited 
+Retainer. If the Firm agrees to undertake the review, you will be required to execute a new, 
+separate Engagement Letter that will detail the scope of work, fee structure, and terms of the 
+full-service representation." 
+
+Annotation: 
+
+● Why it is needed: This clause is essential for managing the transition from the 
+limited-scope, self-help product to a traditional, full-service legal engagement. 
+● How it mitigates risk: It creates a contractual "hard stop" that prevents any 
+ambiguity about when the Firm's responsibilities shift. This protects the Firm from 
+claims of "scope creep" where a user might assume their flat fee for the platform 
+also covers the time of a human attorney. It ensures that attorney time is properly 
+documented and billed under a new, appropriate agreement. 
+● Modification from standard SaaS TOS: This functionality has no direct parallel 
+in a typical SaaS product. It is a bespoke clause designed to manage the unique 
+hybrid nature of the Retained.Legal service model. 
+
+
+
+ 
+
+10. Limitation of Liability and Disclaimer of Warranties 
+
+ 
+
+Provision: 
+
+"To the fullest extent permitted by law, the Firm's total liability to you for any and all claims 
+arising from or related to your use of the Platform shall be limited to the total amount of fees 
+you have paid to the Firm in the twelve (12) months preceding the claim. The Firm provides the 
+Platform 'as-is' without any warranties, express or implied. 
+
+Nothing in this section shall be construed to limit the Firm's liability for a breach of its 
+professional and ethical obligations under the Texas Disciplinary Rules of Professional 
+Conduct." 
+
+Annotation: 
+
+● Why it is needed: These are standard risk-allocation provisions in any software 
+agreement to cap financial exposure. 
+● How it mitigates risk: The liability cap limits the Firm's financial risk to the 
+revenue generated by the user, preventing a small fee from creating 
+disproportionate liability. The "as-is" disclaimer reinforces the disclaimers in 
+Section 4 regarding the AI's potential for error. 
+● Modification from standard SaaS TOS: The crucial modification is the final 
+sentence. A law firm cannot contractually waive its core ethical duties. This 
+sentence explicitly carves out professional responsibility breaches from the 
+general limitation of liability, acknowledging that while the Firm can limit its 
+commercial liability for the software's performance, it remains fully accountable 
+for its ethical obligations of competence, confidentiality, and loyalty. This is 
+necessary to ensure the clause is not deemed void as against public policy. 
+
+
+Works cited 
+
+1. Rule 1.02 Scope and Objectives of Representation - UH Law Center, accessed 
+August 6, 2025, https://www.law.uh.edu/libraries/ethics/trpc/1.02.html 
+2. I CLIENT-LAWYER RELATIONSHIP 1.02 Scope and Objectives of Representation - 
+Texas Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/rules/texas-disciplinary-rules-of-pro 
+fessional-conduct/scope-and-objectives-of-representation/ 
+3. Final Approval and Adoption of Amendments to Texas Disciplinary Rules of 
+Professional Conduct 1.08, 1.09, 3.09, 4.03, 5.01, and, accessed August 6, 2025, 
+https://www.sos.state.tx.us/texreg/archive/September132024/In%20Addition/202 
+404041-1.pdf 
+
+
+
+4. Opinion 611 - Texas Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/opinions/opinion-611/ 
+5. Nonrefundable Retainers: Proceed with Caution - Texas Bar Practice, accessed 
+August 6, 2025, 
+https://www.texasbarpractice.com/law-practice-management/article/nonrefunda 
+ble-retainers-proceed-with-caution/ 
+6. ETHICS Q&A NON-REFUNDABLE FEE AGREEMENTS Janet represents creditors in 
+consumer bankruptcy claims litigation. She has an ins, accessed August 6, 2025, 
+https://www.txnb.uscourts.gov/sites/txnb/files/basic/Ethics%20Q%20and%20A%2 
+0Paper.pdf 
+7. V LAW FIRMS AND ASSOCIATIONS 5.03 Responsibilities Regarding Nonlawyer 
+Assistants - Texas Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/rules/texas-disciplinary-rules-of-pro 
+fessional-conduct/responsibilities-regarding-nonlawyer-assistants/ 
+8. Rule 5.3: Responsibilities Regarding Nonlawyer Assistance - American Bar 
+Association, accessed August 6, 2025, 
+https://www.americanbar.org/groups/professional_responsibility/publications/mod 
+el_rules_of_professional_conduct/rule_5_3_responsibilities_regarding_nonlawyer_ 
+assistant/ 
+9. Ethics and Professional Responsibility | AI Toolkit - Texas Bar Practice, accessed 
+August 6, 2025, 
+https://www.texasbarpractice.com/ethics-professional-responsibility/ 
+10. Artificial Intelligence Toolkit | Texas Bar Practice, accessed August 6, 2025, 
+https://www.texasbarpractice.com/artificial-intelligence-toolkit/ 
+11. Opinion 705 - Texas Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/opinions/opinion-705/ 
+12. Ethics opinion offers principles for lawyers' ethical use of AI | Texas Bar Blog, 
+accessed August 6, 2025, 
+https://blog.texasbar.com/2025/04/articles/ethics/ethics-opinion-offers-principles 
+-for-lawyers-ethical-use-of-ai/ 
+13. Texas Opinion 705: Complete Compliance Guide for PI Lawyers, accessed August 
+6, 2025, https://thepracticalailawyer.com/texas-opinion-705.html 
+14. Unauthorized Practice of Law - Texas Law Help, accessed August 6, 2025, 
+https://texaslawhelp.org/article/unauthorized-practice-of-law 
+15. Applicable Law - Supreme Court of Texas Unauthorized Practice of Law 
+Committee, accessed August 6, 2025, http://www.txuplc.org/Home/applaw 
+16. Texas Penal Code - PENAL § 38.123 - Codes - FindLaw, accessed August 6, 2025, 
+https://codes.findlaw.com/tx/penal-code/penal-sect-38-123/ 
+17. Unauthorized Practice of Law | Denton Defense Attorney, accessed August 6, 
+2025, 
+https://www.timpowers.com/texas-penal-code/unauthorized-practice-of-law/ 
+18. The Texas Unauthorized Practice of Law Crime | PC §38.123 - Saputo Toufexis, 
+accessed August 6, 2025, 
+https://saputo.law/criminal-law/texas/unauthorized-practice-of-law/ 
+19. Limits on Non-Lawyer Help in Court Cases - Texas Law Help, accessed August 6, 
+
+
+
+2025, https://texaslawhelp.org/article/limits-on-non-lawyer-help-in-court-cases 
+20. Rule 1.05 Confidentiality of Information - UH Law Center, accessed August 6, 
+2025, https://www.law.uh.edu/libraries/ethics/trpc/1.05.html 
+21. Does Attorney-Client Privilege Survive When AI Listens? - ZwillGen, accessed 
+August 6, 2025, 
+https://www.zwillgen.com/artificial-intelligence/does-attorney-client-privilege-sur 
+vive-when-ai-listens/ 
+22. Uncharted Waters: Work Product Protections for Attorneys' Use of Generative AI, 
+accessed August 6, 2025, 
+https://www.redgravellp.com/publication/uncharted-waters-work-product-prote 
+ctions-for-attorneys-use-of-generative-ai 
+23. Courts Begin to Address the Work Product Implications of AI - McGuireWoods, 
+accessed August 6, 2025, 
+https://www.mcguirewoods.com/client-resources/privilege-ethics/privilege-point 
+s/2024/11/courts-begin-to-address-the-work-product-implications-of-ai/ 
+24. "ChatGPT is not a diary, therapist, lawyer, or friend": LinkedIn user warns against 
+oversharing everything with AI, accessed August 6, 2025, 
+https://economictimes.indiatimes.com/news/new-updates/chatgpt-is-not-a-diary 
+-therapist-lawyer-or-friend-linkedin-user-warns-against-oversharing-everything 
+-with-ai/articleshow/123073684.cms 
+25. Talking to ChatGPT? Think twice: Sam Altman says OpenAI has no legal rights to 
+protect 'sensitive' personal info | Mint, accessed August 6, 2025, 
+https://www.livemint.com/ai/artificial-intelligence/talking-to-chatgpt-think-twicesam-
+altman-says-openai-has-no-legal-rights-to-protect-sensitive-personal-info 
+-11753528116526.html 
+26. OpenAI CEO Sam Altman warns ChatGPT users' personal questions could be 
+used in lawsuits - The Hindu, accessed August 6, 2025, 
+https://www.thehindu.com/sci-tech/technology/openai-ceo-sam-altman-warns-c 
+hatgpt-users-personal-questions-could-be-used-in-lawsuits/article69864881.ece 
+27. 'I think that's very screwed up': OpenAI CEO Sam Altman warns about ChatGPT 
+privacy, accessed August 6, 2025, 
+https://timesofindia.indiatimes.com/technology/tech-news/i-think-thats-very-scr 
+ewed-up-openai-ceo-sam-altman-warns-about-chatgpt-privacy/articleshow/12 
+2931790.cms 
+28. Why ChatGPT legal queries can be used against you as court evidence, accessed 
+August 6, 2025, 
+https://timesofindia.indiatimes.com/world/us/think-before-you-ask-why-chatgptlegal-
+queries-can-be-used-against-you-as-court-evidence/articleshow/1230349 
+84.cms 
+29. Data controls in the OpenAI platform, accessed August 6, 2025, 
+https://platform.openai.com/docs/guides/your-data 
+30. Business data privacy, security, and compliance - OpenAI, accessed August 6, 
+2025, https://openai.com/business-data/ 
+31. Enterprise privacy at OpenAI, accessed August 6, 2025, 
+https://openai.com/enterprise-privacy/ 
+
+
+
+32. How Private Are My Private Conversations With AI Chatbots Like ChatGPT? - 
+Willamette Week, accessed August 6, 2025, 
+https://www.wweek.com/news/dr-know/2025/08/02/how-private-are-my-private 
+-conversations-with-ai-chatbots-like-chatgpt/ 
+33. NYT v. OpenAI: Chat Log Access Battle Raises Privacy Questions – Tehrani.com, 
+accessed August 6, 2025, 
+https://blog.tmcnet.com/blog/rich-tehrani/ai/nyt-v-openai-chat-log-access-battle 
+-raises-privacy-questions.html 
+34. ChatGPT Has No Legal Privilege – Is This A Problem? - Artificial Lawyer, accessed 
+August 6, 2025, 
+https://www.artificiallawyer.com/2025/07/28/chatgpt-has-no-legal-privilege-is-thi 
+s-a-problem/ 
+35. U.S. District Court Issues First Decisions on AI Model Development and Copyright 
+Fair Use, accessed August 6, 2025, 
+https://www.patentnext.com/2025/07/u-s-district-courts-issue-first-decisions-on 
+-ai-model-development-and-copyright-fair-use/ 
+36. District Court Finds That Using Copyrighted Works to Train Large Language 
+Models Is Fair Use | IP Updates | Finnegan | Leading IP+ Law Firm, accessed 
+August 6, 2025, 
+https://www.finnegan.com/en/insights/ip-updates/district-court-finds-that-usingcopyrighted-
+works-to-train-large-language-models-is-fair-use.html 
+37. Recent Decisions Clarify Fair Use Doctrine in AI Context - Husch Blackwell, 
+accessed August 6, 2025, 
+https://www.huschblackwell.com/newsandinsights/recent-decisions-clarify-fair-u 
+se-doctrine-in-ai-context 
+38. Two U.S. Courts Address Fair Use in Generative AI Training Cases | Insights | Jones 
+Day, accessed August 6, 2025, 
+https://www.jonesday.com/en/insights/2025/06/two-us-courts-address-fair-use-i 
+n-genai-training-cases 
+39. I CLIENT-LAWYER RELATIONSHIP 1.09 Conflict of Interest: Former Client - Texas 
+Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/rules/texas-disciplinary-rules-of-pro 
+fessional-conduct/conflict-of-interest-former-client/ 
+40. I CLIENT-LAWYER RELATIONSHIP 1.06 Conflict of Interest: General Rule - Texas 
+Center for Legal Ethics, accessed August 6, 2025, 
+https://www.legalethicstexas.com/resources/rules/texas-disciplinary-rules-of-pro 
+fessional-conduct/conflict-of-interest-general-rule/ 
+41. How to Conduct a Conflict Check: Best Practices for Law Firms - CASEpeer, 
+accessed August 6, 2025, https://www.casepeer.com/blog/conflict-check/ 
+42. How to Run a Conflict Check at a Law Firm - Clio, accessed August 6, 2025, 
+https://www.clio.com/blog/conflict-check-how-to/ 
+43. How to thoroughly check for conflicts of interest - InfoTrack, accessed August 6, 
+2025, https://www.infotrack.com/blog/check-conflicts-of-interest/ 
+44. Texas Center for Legal Ethics: Legal Ethics CLE Courses and ..., accessed August 
+6, 2025, https://www.legalethicstexas.com/ 
+
+
+
+45. Federal Court Upholds Validity of Advance Conflict Waiver by Client with 
+In-House Counsel, accessed August 6, 2025, 
+https://www.hinshawlaw.com/newsroom-updates-474.html 
+46. Ethics Opinion 309 - DC Bar, accessed August 6, 2025, 
+https://dcbar.org/for-lawyers/legal-ethics/ethics-opinions-210-present/ethics-opi 
+nion-309 
+47. NYCLA Committee on Professional Ethics Formal Opinion 724: Advance Waivers 
+of Conflicts of Interest - New York County Lawyers Association, accessed August 
+6, 2025, 
+https://www.nycla.org/resource/ethics-opinion/nycla-committee-on-professionalethics-
+formal-opion-on-advance-waivers-of-conflicts-of-interest/ 
+48. formal opinion 2006-1 - advance waivers of future conflicts - New York City Bar 
+Association, accessed August 6, 2025, 
+https://www.nycbar.org/wp-content/uploads/2023/05/20061165-Formal_Opinion_ 
+2006-1_Advance_Waivers_of_Future_Conflicts.pdf 
+49. Terms and Conditions - Rocket Lawyer, accessed August 6, 2025, 
+https://www.rocketlawyer.com/gb/en/terms 
+50. LegalZoom Terms of Service | LegalZoom, accessed August 6, 2025, 
+https://www.legalzoom.com/legal/general-terms/terms-of-service 
+51. LegalZoom Terms of Use | LegalZoom, accessed August 6, 2025, 
+https://www.legalzoom.com/legal/general-terms/terms-of-use 
+52. Rocket Copilot Terms of Service | Rocket Lawyer, accessed August 6, 2025, 
+https://www.rocketlawyer.com/rocket-copilot-terms 
+53. Texas Bar AI Ethics Opinion 705: What Small Firm Lawyers Need to Know in 2025, 
+accessed August 6, 2025, https://clearbrief.com/legal-ai-resources/texas 
+54. Artificial Intelligence and the Practice of Law in Texas: Part II - Issuu, accessed 
+August 6, 2025, 
+https://issuu.com/sanantoniobar/docs/sal-julaug24-mmc-join-digital/s/53908823 
+55. NIST Cybersecurity Framework: NIST Summary and Guidance, accessed August 
+6, 2025, https://www.ssh.com/academy/compliance/cybersecurity-framework 
+56. Cybersecurity framework - GSA, accessed August 6, 2025, 
+https://www.gsa.gov/technology/government-it-initiatives/cybersecurity/cybersec 
+urity-framework 
+57. NIST Cybersecurity Framework (NIST CSF) Overview & Guide - AuditBoard, 
+accessed August 6, 2025, 
+https://auditboard.com/blog/nist-cybersecurity-framework 
+58. ISO 27001 Compliance: A Step-by-Step Guide for SaaS Companies ..., accessed 
+August 6, 2025, 
+https://www.tempoaudits.com/blogs/iso-27001-compliance-a-step-by-step-guid 
+e-for-saas-companies 
+59. The role of SOC 2 and ISO 27001 compliance for SaaS companies - Cognisys, 
+accessed August 6, 2025, 
+https://cognisys.co.uk/blog/the-role-of-soc-2-and-iso-27001-compliance-for-sa 
+as-companies/ 
+60. The Complete Guide to SaaS Compliance in 2025 - Valence Security, accessed 
+
+
+
+August 6, 2025, 
+https://www.valencesecurity.com/saas-security-terms/the-complete-guide-to-sa 
+as-compliance-in-2025-valence 
+61. Your Guide to SaaS Compliance: Key Areas and Best Practices, accessed August 
+6, 2025, 
+https://cloudsecurityalliance.org/blog/2025/01/21/your-guide-to-saas-compliance 
+-key-areas-and-best-practices 
+62. Cloud Security | Cloud Information Center - GSA, accessed August 6, 2025, 
+https://cic.gsa.gov/basics/cloud-security 
+63. NIST SP 800-53 Rev. 5: The Ultimate Guide - Sprinto, accessed August 6, 2025, 
+https://sprinto.com/blog/nist-800-53-guide/ 
+64. SAVE OR SHRED - The ethics of destroying ... - State Bar of Texas, accessed 
+August 6, 2025, 
+https://www.texasbar.com/AM/Template.cfm?Section=Table_of_Contents&Templa 
+te=/CM/ContentDisplay.cfm&ContentID=33837 
+65. Practice Tips Regarding File Retention and Destruction, and Establishing a File 
+Retention Policy | Texas Bar Practice, accessed August 6, 2025, 
+https://www.texasbarpractice.com/law-practice-management/article/practice-tip 
+s-regarding-file-retention-and-destruction-and-establishing-a-file-retention-pol 
+icy/ 
+66. Audit Trail Requirements: Guidelines for Compliance and Best Practices - Inscope, 
+accessed August 6, 2025, 
+https://www.inscopehq.com/post/audit-trail-requirements-guidelines-for-compli 
+ance-and-best-practices 
+67. Establishing Audit Trails for Legal Risk Documentation - Attorney Aaron Hall, 
+accessed August 6, 2025, 
+https://aaronhall.com/establishing-audit-trails-for-legal-risk-documentation/ 
+68. Audit trails: What they are & how they work - New Relic, accessed August 6, 2025, 
+https://newrelic.com/blog/best-practices/what-is-an-audit-trail 
+69. Your complete SaaS security guide—with best practices for ensuring it, accessed 
+August 6, 2025, 
+https://cloudsecurityalliance.org/articles/your-complete-saas-security-guide-with 
+-best-practices-for-ensuring-it 
+70. Top security tips for your SaaS - Reddit, accessed August 6, 2025, 
+https://www.reddit.com/r/SaaS/comments/1gbow5b/top_security_tips_for_your_s 
+aas/ 
+
+
+

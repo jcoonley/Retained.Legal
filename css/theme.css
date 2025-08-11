@@ -1,0 +1,113 @@
+/* Theme System for Retained.Legal */
+/* Default is Light (from css/styles.css :root) */
+
+/* Floating Theme Toggle */
+.theme-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1200;
+}
+.theme-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: var(--color-white);
+  color: var(--color-dark);
+  box-shadow: var(--shadow-md);
+}
+.theme-toggle__btn:hover,
+.theme-toggle__btn:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.theme-toggle__menu {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  background: var(--color-white);
+  color: var(--color-dark);
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  min-width: 160px;
+  display: none;
+}
+.theme-toggle__menu[aria-hidden="false"] { display: block; }
+.theme-toggle__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.theme-toggle__option:hover,
+.theme-toggle__option:focus {
+  background: rgba(16,179,214,0.10);
+  outline: none;
+}
+.theme-toggle__option[aria-checked="true"] {
+  background: rgba(55,48,163,0.10);
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  /* Core tokens */
+  --color-background: #0b1020;
+  --color-white: #0f162a; /* surface */
+  --color-dark: #e5e7eb; /* text */
+  --color-gray-dark: #cbd5e1;
+  --color-gray-mid: #94a3b8;
+  --color-gray-light: #64748b;
+}
+
+/* Header adjustments in dark mode */
+[data-theme="dark"] .header {
+  background-color: rgba(16, 22, 35, 0.95);
+  box-shadow: var(--shadow-sm);
+}
+[data-theme="dark"] .header__nav a { color: var(--color-dark); }
+
+/* Footer adjustments */
+[data-theme="dark"] .footer {
+  background: #0f162a;
+  color: var(--color-dark);
+}
+
+/* Cards and sections often use var(--color-white)/var(--color-background) */
+/* No direct overrides needed beyond variables, but strengthen some borders */
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .tier-card,
+[data-theme="dark"] .docs-card {
+  border-color: rgba(255,255,255,0.10);
+}
+
+/* Docs bottom controls in dark mode */
+[data-theme="dark"] .docs-bottom {
+  background: rgba(8, 12, 24, 0.85);
+  border-top-color: rgba(255,255,255,0.10);
+}
+
+/* Inputs */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--color-white);
+  color: var(--color-dark);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+/* Site map toggle contrast improvements */
+[data-theme="dark"] .site-map__toggle {
+  border-color: rgba(255,255,255,0.10);
+}

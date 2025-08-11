@@ -1,0 +1,120 @@
+/* Signup Page Styles */
+:root {
+  --bg: #0b1220;
+  --card: #111a2e;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
+  --primary: #5b8cff;
+  --primary-600: #3f6ef0;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --border: rgba(255,255,255,0.08);
+}
+
+body.signup-page {
+  background: radial-gradient(1200px 600px at 10% 0%, rgba(91, 140, 255, 0.12), transparent 60%),
+              radial-gradient(900px 500px at 90% 10%, rgba(16, 185, 129, 0.08), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+.signup-main { padding: 6rem 1rem 3rem; }
+
+.signup-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+}
+
+@media (max-width: 960px) {
+  .signup-container { grid-template-columns: 1fr; }
+}
+
+.signup-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+}
+
+.signup-header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+.signup-header p { margin: 0; color: var(--muted); }
+
+.form-group { margin-bottom: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.required { color: var(--warning); }
+
+.input-wrapper { position: relative; }
+.input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.form-input, .form-select {
+  width: 100%;
+  padding: 0.875rem 0.875rem 0.875rem 2.5rem;
+  background: #0f172a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-select { padding-left: 0.875rem; }
+.form-input:focus, .form-select:focus { border-color: rgba(91,140,255,0.5); box-shadow: 0 0 0 3px rgba(91,140,255,0.15); }
+
+.password-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; }
+
+.error-message { color: var(--danger); font-size: 0.875rem; min-height: 1.2em; margin-top: 0.4rem; }
+
+.tier-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+@media (max-width: 640px) { .tier-options { grid-template-columns: 1fr; } }
+.radio-card { display: block; }
+.radio-card input { display: none; }
+.radio-content {
+  display: block;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.875rem;
+  cursor: pointer;
+  transition: border-color .2s, transform .1s;
+}
+.radio-card input:checked + .radio-content { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(91,140,255,0.15); }
+.radio-card input:focus + .radio-content { outline: 2px solid var(--primary); outline-offset: 2px; }
+.radio-content strong { display: block; margin-bottom: 0.25rem; }
+.radio-content small { color: var(--muted); }
+
+.form-group--agreements { margin-top: 1rem; }
+.checkbox-wrapper { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+.checkbox-wrapper input { width: 20px; height: 20px; margin-top: 2px; }
+.checkbox-label a { color: var(--primary); text-decoration: underline; }
+
+.btn--full { width: 100%; }
+.signup-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+.btn-spinner { font-size: 1rem; }
+
+.signup-notes { margin-top: 1rem; }
+.note { color: var(--muted); margin: 0 0 .5rem; }
+.disclaimer-list { margin: 0 0 .5rem 1rem; }
+.disclaimer-list li { margin: 0.25rem 0; }
+.fineprint { color: var(--muted); font-size: 0.875rem; }
+
+.signin-redirect { margin-top: 1rem; color: var(--muted); }
+.signin-link { color: var(--primary); }
+
+.signup-info { display: grid; gap: 1rem; }
+.info-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+.info-icon { width: 40px; height: 40px; display: grid; place-items: center; background: rgba(91,140,255,0.12); color: var(--primary); border-radius: 10px; margin-bottom: 0.5rem; }
+
+/* Disabled button state */
+button[disabled] { opacity: 0.6; cursor: not-allowed; }

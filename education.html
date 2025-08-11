@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Legal Education – Member-only content for Retained.Legal" />
+  <title>Legal Education | Retained.Legal</title>
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/additional-styles.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" type="image/png">
+</head>
+<body class="education-page">
+  <header class="header header--minimal">
+    <div class="container">
+      <div class="header__logo">
+        <a href="index.html">
+          <img src="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" alt="Retained.Legal Logo" class="logo-primary">
+        </a>
+      </div>
+      <nav class="header__nav">
+        <ul>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="javascript:void(0)" id="signOutLink" class="btn btn--outline">Sign Out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 1rem; max-width: 1100px;">
+    <section aria-labelledby="edu-heading" class="education-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <h1 id="edu-heading" style="margin:0;">Legal Education</h1>
+        <div>
+          <label for="categorySelect" class="sr-only">Filter by category</label>
+          <select id="categorySelect" class="form-input">
+            <option value="">All Categories</option>
+            <option value="Fundamentals">Fundamentals</option>
+            <option value="Templates">Templates</option>
+            <option value="How-To Guides">How-To Guides</option>
+            <option value="Compliance">Compliance</option>
+            <option value="Texas-Specific">Texas-Specific</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="edu-grid" style="display:grid; grid-template-columns: 320px 1fr; gap:1.5rem; margin-top:1.5rem;">
+        <aside class="edu-list" aria-label="Articles list">
+          <ul id="articlesList" class="list" style="list-style:none; padding:0; margin:0;"></ul>
+          <div id="listEmpty" style="display:none; padding:1rem; color:#888;">No articles available.</div>
+        </aside>
+        <article id="articleView" class="card" style="min-height:400px; padding:1.5rem;">
+          <div id="articleLoading" style="display:none;">Loading…</div>
+          <h2 id="articleTitle" style="margin-top:0;">Select an article</h2>
+          <div id="articleBody" class="prose"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--minimal">
+    <div class="container">
+      <div class="footer-minimal__content">
+        <p>&copy; 2025 Retained.Legal. All rights reserved.</p>
+        <div class="footer-minimal__links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="disclaimers.html">Disclaimers</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.5.0/dist/purify.min.js"></script>
+  <script src="js/education.js"></script>
+</body>
+</html>

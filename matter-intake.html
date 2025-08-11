@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Matter Intake Portal - Retained.Legal">
+    <title>Matter Intake | Retained.Legal</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/additional-styles.css?v=3">
+    <link rel="stylesheet" href="css/client-info.css">
+    <link rel="stylesheet" href="css/matter-intake.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" type="image/png">
+</head>
+<body class="matter-intake-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__logo">
+                <a href="index.html">
+                    <img src="images/20250805_1952_Glass Monogram Logo_simple_compose_01k1ydtgxkeqkat4ntmt5wd59h (1).png" alt="Retained.Legal Logo" class="logo-primary">
+                </a>
+            </div>
+            <nav class="header__nav">
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="benefits.html">Benefits</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="index.html#membership">Membership Tiers</a></li>
+                    <li><a href="client-info.html">Client Portal</a></li>
+                    <li><a href="signin.html" class="btn btn--outline">Login</a></li>
+                    <li><a href="signup.html" class="btn btn--primary">Sign Up</a></li>
+                </ul>
+                <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+                    <span class="sr-only">Menu</span>
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Matter Intake Section -->
+    <main class="matter-intake-main">
+        <div class="matter-intake-container">
+            <!-- Header Section -->
+            <div class="matter-intake-header">
+                <h1>Matter Intake Portal</h1>
+                <p>Describe your legal matter to get started with our AI-powered legal assistance</p>
+                <div class="security-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Protected by Attorney-Client Privilege</span>
+                </div>
+            </div>
+
+            <!-- Method Selection -->
+            <div class="intake-method-selection">
+                <div class="method-cards">
+                    <div class="method-card active" id="formMethod">
+                        <div class="method-icon">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <h3>Traditional Form</h3>
+                        <p>Complete a structured form with specific fields</p>
+                        <div class="method-features">
+                            <span><i class="fa-solid fa-check"></i> Structured approach</span>
+                            <span><i class="fa-solid fa-check"></i> Complete control</span>
+                        </div>
+                    </div>
+                    
+                    <div class="method-card" id="aiMethod">
+                        <div class="method-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3>AI-Guided Chat</h3>
+                        <p>Let our AI guide you through the intake process</p>
+                        <div class="method-features">
+                            <span><i class="fa-solid fa-check"></i> Natural conversation</span>
+                            <span><i class="fa-solid fa-check"></i> Intelligent guidance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Matter Details</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Services & Strategy</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Documents & Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="intake-container" id="formContainer">
+                <form class="matter-intake-form" id="matterIntakeForm" novalidate>
+                    <!-- Step 1: Matter Details -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-section">
+                            <h2 class="section-title">
+                                <i class="fa-solid fa-gavel"></i>
+                                Matter Information
+                            </h2>
+                            
+                            <div class="form-group form-group--full">
+                                <label for="matterDescription" class="form-label">Matter Description <span class="required">*</span></label>
+                                <textarea 
+                                    id="matterDescription" 
+                                    name="matterDescription" 
+                                    class="form-textarea" 
+                                    placeholder="Please describe your legal matter in detail. Include relevant background, current situation, and what you hope to achieve..."
+                                    rows="6"
+                                    required
+                                    aria-describedby="matterDescription-error"
+                                ></textarea>
+                                <div class="error-message" id="matterDescription-error" aria-live="polite"></div>
+                                <div class="form-help">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                    Provide as much detail as possible. This information is protected by attorney-client privilege.
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="matterType" class="form-label">Matter Type <span class="required">*</span></label>
+                                    <select id="matterType" name="matterType" class="form-select" required aria-describedby="matterType-error">
+                                        <option value="">Select Matter Type</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Personal">Personal</option>
+                                        <option value="Both">Both Business & Personal</option>
+                                    </select>
+                                    <div class="error-message" id="matterType-error" aria-live="polite"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="urgencyLevel" class="form-label">Urgency Level <span class="required">*</span></label>
+                                    <select id="urgencyLevel" name="urgencyLevel" class="form-select" required aria-describedby="urgencyLevel-error">
+                                        <option value="">Select Urgency</option>
+                                        <option value="Low">Low - No immediate deadline</option>
+                                        <option value="Normal">Normal - Within a few weeks</option>
+                                        <option value="High">High - Within a few days</option>
+                                        <option value="Critical">Critical - Immediate attention needed</option>
+                                    </select>
+                                    <div class="error-message" id="urgencyLevel-error" aria-live="polite"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Services & Strategy -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-section">
+                            <h2 class="section-title">
+                                <i class="fa-solid fa-handshake"></i>
+                                Services & Strategy
+                            </h2>
+                            
+                            <div class="form-group form-group--full">
+                                <label class="form-label">Services Needed <span class="required">*</span></label>
+                                <div class="checkbox-group" id="servicesNeeded">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Review Documents/Situation">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Review Documents/Situation</strong>
+                                            <p>Analysis of existing documents or current legal situation</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Respond to Documents/Inquiry">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Respond to Documents/Inquiry</strong>
+                                            <p>Draft responses to legal documents or inquiries</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Provide Strategy/Guidance">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Provide Strategy/Guidance</strong>
+                                            <p>Strategic legal advice and guidance</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Respond to Legal Action">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Respond to Legal Action</strong>
+                                            <p>Defense against legal proceedings or claims</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Initiate Informal Action">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Initiate Informal Action</strong>
+                                            <p>Negotiations, demand letters, or informal resolution</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="servicesNeeded" value="Initiate Formal Action">
+                                        <span class="checkmark"></span>
+                                        <div class="checkbox-content">
+                                            <strong>Initiate Formal Action</strong>
+                                            <p>Filing lawsuits or formal legal proceedings</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="error-message" id="servicesNeeded-error" aria-live="polite"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="strategy" class="form-label">Preferred Strategy</label>
+                                    <select id="strategy" name="strategy" class="form-select">
+                                        <option value="">Select Strategy</option>
+                                        <option value="Aggressive">Aggressive - Take strong action</option>
+                                        <option value="Neutral/Fair">Neutral/Fair - Balanced approach</option>
+                                        <option value="Passive">Passive - Minimal confrontation</option>
+                                        <option value="Other">Other - Discuss with attorney</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="budgetRange" class="form-label">Budget Range</label>
+                                    <select id="budgetRange" name="budgetRange" class="form-select">
+                                        <option value="">Select Budget Range</option>
+                                        <option value="Under $2,500">Under $2,500</option>
+                                        <option value="$2,500-$5,000">$2,500 - $5,000</option>
+                                        <option value="$5,000-$10,000">$5,000 - $10,000</option>
+                                        <option value="$10,000-$25,000">$10,000 - $25,000</option>
+                                        <option value="Over $25,000">Over $25,000</option>
+                                        <option value="Discuss with attorney">Discuss with attorney</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group form-group--full">
+                                <label for="desiredActions" class="form-label">Desired Actions & Outcomes</label>
+                                <textarea 
+                                    id="desiredActions" 
+                                    name="desiredActions" 
+                                    class="form-textarea" 
+                                    placeholder="What specific actions do you want taken? What outcomes are you hoping to achieve?"
+                                    rows="4"
+                                ></textarea>
+                                <div class="form-help">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                    Describe your ideal resolution and any specific steps you'd like us to take.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Documents & Review -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-section">
+                            <h2 class="section-title">
+                                <i class="fa-solid fa-file-upload"></i>
+                                Documents & Final Review
+                            </h2>
+                            
+                            <div class="form-group form-group--full">
+                                <label class="form-label">Supporting Documents</label>
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <div class="file-upload-content">
+                                        <i class="fa-solid fa-cloud-upload-alt"></i>
+                                        <h3>Upload Documents</h3>
+                                        <p>Drag and drop files here or click to browse</p>
+                                        <input type="file" id="documentUpload" name="documents" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                                        <button type="button" class="btn btn--outline" onclick="document.getElementById('documentUpload').click()">
+                                            <i class="fa-solid fa-folder-open"></i>
+                                            Choose Files
+                                        </button>
+                                    </div>
+                                    <div class="file-list" id="fileList"></div>
+                                </div>
+                                <div class="form-help">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    All uploaded documents are encrypted and protected by attorney-client privilege.
+                                </div>
+                            </div>
+                            
+                            <div class="form-group form-group--full">
+                                <label for="additionalNotes" class="form-label">Additional Notes</label>
+                                <textarea 
+                                    id="additionalNotes" 
+                                    name="additionalNotes" 
+                                    class="form-textarea" 
+                                    placeholder="Any additional information, questions, or concerns you'd like to share..."
+                                    rows="4"
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn--outline" id="prevStep" style="display: none;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Previous
+                        </button>
+                        
+                        <div class="nav-spacer"></div>
+                        
+                        <button type="button" class="btn btn--primary" id="nextStep">
+                            Next
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        
+                        <button type="submit" class="btn btn--primary btn--large" id="submitForm" style="display: none;">
+                            <span class="btn-text">Submit Matter Intake</span>
+                            <i class="fa-solid fa-spinner fa-spin btn-spinner" style="display: none;"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- AI Chat Container -->
+            <div class="intake-container" id="aiChatContainer" style="display: none;">
+                <div class="ai-chat-interface">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="chat-info">
+                            <h3>Legal AI Assistant</h3>
+                            <p>I'll help you describe your legal matter</p>
+                        </div>
+                        <div class="chat-status">
+                            <span class="status-indicator online"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm here to help you describe your legal matter. This conversation is protected by attorney-client privilege.</p>
+                                <p>Let's start with the basics - can you tell me what type of legal issue you're facing?</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <div class="chat-input-container">
+                            <textarea 
+                                id="chatInput" 
+                                placeholder="Type your message here..."
+                                rows="1"
+                            ></textarea>
+                            <button type="button" id="sendMessage" class="btn btn--primary">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-suggestions" id="chatSuggestions">
+                            <button class="suggestion-btn">Business contract dispute</button>
+                            <button class="suggestion-btn">Employment issue</button>
+                            <button class="suggestion-btn">Real estate matter</button>
+                            <button class="suggestion-btn">Family law issue</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__logo">
+                    <img src="images/20250805_1953_Metallic Legal Emblem_simple_compose_01k1ydt7bnf6p96cn20qygpzb0 (1).png" alt="Retained.Legal Logo" class="logo-white">
+                    <p>AI-driven legal tools under attorney-client privilege.</p>
+                </div>
+                
+                <div class="footer__nav">
+                    <h4>Site Navigation</h4>
+                    <ul>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="benefits.html">Benefits</a></li>
+                        <li><a href="docs.html">Docs</a></li>
+                        <li><a href="index.html#membership">Membership Tiers</a></li>
+                        <li><a href="client-info.html">Client Portal</a></li>
+                        <li><a href="matter-intake.html">Matter Intake</a></li>
+                        <li><a href="mailto:contact@retained.legal">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__nav">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimers.html">Disclaimers</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__subscribe">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter for the latest updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn--primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Site Map -->
+            <div class="site-map">
+                <button id="sitemap-toggle" class="site-map__toggle" aria-expanded="false">
+                    <span>View Full Sitemap</span> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                
+                <div id="sitemap-content" class="site-map__content">
+                    <div class="site-map__grid">
+                        <div class="site-map__section">
+                            <h4>Client Resources</h4>
+                            <ul class="site-map__list">
+                                <li><a href="client-info.html"><i class="fa-solid fa-user"></i>Client Intake Portal</a></li>
+                                <li><a href="matter-intake.html"><i class="fa-solid fa-briefcase"></i>Matter Intake Portal</a></li>
+                                <li><a href="#"><i class="fa-solid fa-folder-open"></i>Document Repository</a></li>
+                                <li><a href="#"><i class="fa-solid fa-clock"></i>Schedule Consultation</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="site-map__section">
+                            <h4>Attorney Tools</h4>
+                            <ul class="site-map__list">
+                                <li><a href="#"><i class="fa-solid fa-scale-balanced"></i>Case Management</a></li>
+                                <li><a href="#"><i class="fa-solid fa-robot"></i>AI Assistant</a></li>
+                                <li><a href="#"><i class="fa-solid fa-file-lines"></i>Document Templates</a></li>
+                                <li><a href="#"><i class="fa-solid fa-gavel"></i>Legal Research</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="site-map__section">
+                            <h4>Our Platform</h4>
+                            <ul class="site-map__list">
+                                <li><a href="index.html#features"><i class="fa-solid fa-star"></i>Features</a></li>
+                                <li><a href="index.html#membership"><i class="fa-solid fa-id-card"></i>Membership Plans</a></li>
+                                <li><a href="index.html#testimonials"><i class="fa-solid fa-quote-left"></i>Testimonials</a></li>
+                                <li><a href="index.html#demo"><i class="fa-solid fa-desktop"></i>Request Demo</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="site-map__section">
+                            <h4>About</h4>
+                            <ul class="site-map__list">
+                                <li><a href="index.html#about"><i class="fa-solid fa-building"></i>Our Company</a></li>
+                                <li><a href="privacy.html"><i class="fa-solid fa-shield-halved"></i>Security & Privacy</a></li>
+                                <li><a href="#"><i class="fa-solid fa-newspaper"></i>Press & Media</a></li>
+                                <li><a href="mailto:contact@retained.legal"><i class="fa-solid fa-envelope"></i>Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2025 Retained.Legal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/matter-intake.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/file-upload.js"></script>
+    <script src="js/progress-save.js"></script>
+    <script src="js/sitemap.js"></script>
+    <link rel="stylesheet" href="css/sitemap.css">
+</body>
+</html>

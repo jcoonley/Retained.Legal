@@ -1,0 +1,282 @@
+/* 
+* Additional styles for Retained.Legal
+* This file contains supplementary styles to integrate new images and videos
+* Modified: August 5, 2025
+*/
+
+/* Enhanced Navigation Menu Hover Effects */
+.header__nav a:not(.btn) {
+    position: relative;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    background: transparent;
+    border: 2px solid transparent;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header__nav a:not(.btn):hover {
+    background: linear-gradient(135deg, var(--color-primary), #8b5cf6);
+    color: var(--color-white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+    border-color: var(--color-primary);
+}
+
+.header__nav a:not(.btn):active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
+}
+
+/* Add subtle glow effect on focus */
+.header__nav a:not(.btn):focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* Ensure proper spacing between enhanced nav items */
+.header__nav li:not(:last-child) {
+    margin-right: var(--space-md);
+}
+
+/* Update hero section with background image */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-image: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.9)), url('../images/20250805_1941_Futuristic Neural Networks_simple_compose_01k1yd7cp7env500zatxhfj5n3.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--color-white);
+    padding: calc(var(--space-xxl) * 2) 0;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.2), transparent 60%);
+    z-index: 0;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+.particles-canvas {
+    opacity: 0.6;
+}
+
+/* Updated feature cards with image backgrounds */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(to bottom right, rgba(124, 58, 237, 0.1), rgba(16, 179, 214, 0.05));
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.feature-card.animate-in {
+    animation: fadeInUp 0.6s forwards;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.07;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card:hover::before {
+    opacity: 0.12;
+}
+
+.privileged-gpt::before {
+    background-image: url('../images/20250805_1942_AI Legal Shield_simple_compose_01k1yd7swgfn11f0142tsqrhmq (3).png');
+}
+
+.advanced-intake::before {
+    background-image: url('../images/20250805_1942_AI Legal Shield_simple_compose_01k1yd7sxje4rtxrczcsbkk0gt.png');
+}
+
+.attorney-escalation::before {
+    background-image: url('../images/20250805_1942_Secure AI Interaction_simple_compose_01k1yd89skf6v5v3qwzxwhxr8e.png');
+}
+
+.feature-icon-custom {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 5px rgba(16, 179, 214, 0.5));
+}
+
+.feature-card.advanced-intake {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+                      url('../images/20250805_1943_AI-Driven Data Organization_simple_compose_01k1yd8rs4fw3a2y66kj4qeez9.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.feature-card.attorney-escalation {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+                      url('../images/20250805_1943_AI to Legal Transition Art_simple_compose_01k1yd9mn4e36tcr2x7ygj3tj2.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Enhanced testimonial cards */
+.testimonial-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card.animate-in {
+    animation: fadeInUp 0.6s forwards;
+}
+
+.testimonial-card::after {
+    content: '"';
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    font-size: 120px;
+    color: rgba(124, 58, 237, 0.05);
+    font-family: Georgia, serif;
+    line-height: 0.7;
+    z-index: 0;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.testimonial-card__author img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+    background-color: #7c3aed;
+    padding: 2px;
+}
+
+/* Membership tier enhancements */
+.tier-card {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.tier-card.animate-in {
+    animation: fadeInUp 0.6s forwards;
+}
+
+.tier-card__content {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border-radius: 8px;
+    padding: 2rem;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+.tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/20250805_1941_Digital Data Pathways_simple_compose_01k1yd61rqfa1semy2ja121r8s.png');
+    background-size: 500px 500px;
+    background-repeat: repeat;
+    opacity: 0.03;
+    z-index: 0;
+}
+
+.tier-card--featured::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(16, 179, 214, 0.12), transparent 70%);
+    z-index: -1;
+}
+
+.tier-card--featured .tier-card__content {
+    border: 1px solid rgba(16, 179, 214, 0.3);
+    box-shadow: 0 4px 30px rgba(16, 179, 214, 0.15);
+}
+
+.tier-card__features li {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.tier-card__features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b3d6;
+    font-weight: bold;
+}
+
+.tier-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-image: linear-gradient(transparent, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.8)), 
+                      url('../images/20250805_1941_Secure Data Pathways_simple_compose_01k1yd67yyf6rrhyqv52yv4m05 (1).png');
+    background-size: cover;
+    background-position: bottom center;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.tier-card--featured::after {
+    opacity: 0.25;
+}
+
+.tier-card__content {
+    position: relative;
+    z-index: 1;
+}

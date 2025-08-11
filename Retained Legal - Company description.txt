@@ -1,0 +1,36 @@
+Retained Legal - Company description
+
+Retained.Legal is a specialized digital platform designed to bridge the gap between traditional attorney-client privilege and modern AI-assisted legal services. Unlike standard online tools and chatbots, Retained.Legal operates directly under the protection of attorney-client privilege, secured through explicit retention of the firm's services, without the immediate purchase of traditional legal counsel.
+
+Clients utilizing Retained.Legal will benefit from:
+
+Privileged AI Assistance: Engage with proprietary AI-driven agents for initial legal research, document evaluation, preliminary drafting, and deep AI-assisted matter intake and analysis, all safeguarded under attorney-client confidentiality.
+
+Structured Intake and Organization: Systematically build and maintain comprehensive case files through intuitive and guided data entry, detailed intake questions, automated timelines, identification of potential claims and defenses, and strategic considerations, ensuring information is clearly organized for future attorney review.
+
+Multiple Membership Tiers: Choose from tiered membership options ranging from free access to premium levels. Premium tiers offer privileged GPT workspaces, multiple profiles and matters, monthly consultations, extensive form libraries, and custom AI-generated documents.
+
+Seamless Transition to Attorney Representation: Easily escalate from self-guided legal exploration to formal attorney review and representation, with case files readily accessible for immediate action, including tagged representatives and authorized personnel management.
+
+Cost-Effective Readiness: Retain legal representation without incurring upfront costs for traditional advice, empowering clients to prepare proactively and cost-efficiently.
+
+Splash Page Concept: The Intelligent Edge (Innovation-Focused)
+
+Visual Theme: Modern, tech-forward aesthetics featuring dynamic gradients, sleek typography, and interactive visuals.
+
+Headline (H1):Upgrade Your Counsel. The Future of Legal Prep is Privileged.
+
+Sub-headline (H2):Don't settle for standard online tools. Leverage Retained.Legal's proprietary AI, structured intake, and privileged workspaces to gain an intelligent advantage in your legal matters.
+
+Primary Call-to-Action (CTA):Explore Tiers & Activate
+
+Key Features Section:
+
+Privileged GPT Workspace: Engage confidently with our AI-driven tools knowing every interaction is secure and privileged.
+
+Advanced Intake & Organization: Utilize guided processes to comprehensively document and strategically organize your case.
+
+Immediate Attorney Escalation: Seamlessly transition from AI preparation to professional legal representation at your discretion.
+
+In essence, Retained.Legal combines the accessibility of AI technology with the critical protection of legal privilege, ensuring clients receive secure, reliable, and professionally-backed legal preparation.
+
