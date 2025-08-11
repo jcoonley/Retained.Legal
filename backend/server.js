@@ -8,6 +8,8 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = process.env.PORT || 8787;
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
@@ -47,8 +49,113 @@ const educationArticles = [
     title: 'Texas-Specific Disclosures',
     category: 'texas',
     body_md: 'This content is optimized for Texas residents and businesses.\n\n> Always confirm jurisdictional applicability.'
+  },
+  // Overview category (placeholders)
+  {
+    slug: 'thinking-like-a-lawyer',
+    title: 'Thinking Like a Lawyer',
+    category: 'overview',
+    body_md: '# Thinking Like a Lawyer\n\nComing soon. This section will cover analytical frameworks, issue spotting, and structured reasoning.'
+  },
+  {
+    slug: 'understanding-contracts',
+    title: 'Understanding Contracts',
+    category: 'overview',
+    body_md: '# Understanding Contracts\n\nComing soon. This section will explain key clauses, negotiations, and risk allocation.'
+  },
+  {
+    slug: 'using-this-site',
+    title: 'Using this Site',
+    category: 'overview',
+    body_md: '# Using this Site\n\nComing soon. This section will provide tips for getting the most out of Retained.Legal.'
   }
 ];
+
+// -----------------------------
+// Load Self-Help Guides (Markdown) from repository directory
+// -----------------------------
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s_-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function inferTitleFromFilename(name) {
+  const base = String(name || '').replace(/\.md$/i, '');
+  const cleaned = base.replace(/^Guide[_\s-]*/i, '').replace(/_/g, ' ').replace(/-/g, ' ');
+  const noSuffix = cleaned.replace(/\bguide$/i, '');
+  return noSuffix.replace(/\s+/g, ' ').trim();
+}
+
+function extractTitleFromMarkdown(md) {
+  const m = /^#\s+(.+)\s*$/m.exec(md || '');
+  return m ? m[1].trim() : null;
+}
+
+function loadGuidesFromDir() {
+  try {
+    const guidesDir = path.resolve(__dirname, '..', 'Retained.Legal Self-Help Guides');
+    if (!fs.existsSync(guidesDir)) {
+      console.warn('[guides] directory not found:', guidesDir);
+      return [];
+    }
+    const files = fs.readdirSync(guidesDir, { withFileTypes: true })
+      .filter(d => d.isFile() && /\.md$/i.test(d.name));
+    const loaded = [];
+    for (const f of files) {
+      try {
+        const full = path.join(guidesDir, f.name);
+        const md = fs.readFileSync(full, 'utf8');
+        const title = extractTitleFromMarkdown(md) || inferTitleFromFilename(f.name);
+        const slug = slugify(inferTitleFromFilename(f.name));
+        loaded.push({ slug, title, category: 'guide', body_md: md });
+      } catch (e) {
+        console.warn('[guides] failed to load file', f.name, e?.message || e);
+      }
+    }
+    console.log(`[guides] loaded ${loaded.length} guides`);
+    return loaded;
+  } catch (e) {
+    console.warn('[guides] load error:', e?.message || e);
+    return [];
+  }
+}
+
+// Merge guides into educationArticles (avoid duplicates by slug)
+try {
+  const guides = loadGuidesFromDir();
+  for (const g of guides) {
+    if (!educationArticles.find(a => a.slug === g.slug)) educationArticles.push(g);
+  }
+} catch (_) {}
+
+// Optional: load manifest order for guides
+let guideOrder = new Map();
+function loadGuidesOrderFromManifest() {
+  try {
+    const manifestPath = path.resolve(__dirname, '..', 'Retained.Legal Self-Help Guides', 'manifest.json');
+    if (!fs.existsSync(manifestPath)) return;
+    const raw = fs.readFileSync(manifestPath, 'utf8');
+    const json = JSON.parse(raw);
+    const files = Array.isArray(json.files) ? json.files : [];
+    const order = new Map();
+    files.forEach((f, idx) => {
+      const fn = typeof f === 'string' ? f : f.filename;
+      if (!fn) return;
+      const titleish = inferTitleFromFilename(fn);
+      const slug = slugify(titleish);
+      order.set(slug, idx);
+    });
+    guideOrder = order;
+    console.log(`[guides] manifest order loaded for ${order.size} items`);
+  } catch (e) {
+    console.warn('[guides] manifest parse error:', e?.message || e);
+  }
+}
+loadGuidesOrderFromManifest();
 
 function keyForUser(provider, provider_id) { return `${provider}|${provider_id}`; }
 
@@ -350,7 +457,26 @@ app.post('/user/update_legal', authMiddleware, (req, res) => {
 app.get('/content/education', authMiddleware, (req, res) => {
   const { category } = req.query;
   const filtered = category ? educationArticles.filter(a => (a.category || '') === category) : educationArticles;
-  const out = filtered.map(a => ({ slug: a.slug, title: a.title }));
+  const ordered = filtered.slice().sort((a, b) => {
+    // Pin core intros at top
+    const pin = new Map([
+      ['getting-started', -2],
+      ['texas-disclosures', -1]
+    ]);
+    const aPin = pin.has(a.slug) ? pin.get(a.slug) : null;
+    const bPin = pin.has(b.slug) ? pin.get(b.slug) : null;
+    if (aPin !== null || bPin !== null) {
+      if (aPin === bPin) return 0;
+      return (aPin ?? 0) - (bPin ?? 0);
+    }
+    // Then guides by manifest order if present
+    const aIdx = guideOrder.has(a.slug) ? guideOrder.get(a.slug) : Number.MAX_SAFE_INTEGER;
+    const bIdx = guideOrder.has(b.slug) ? guideOrder.get(b.slug) : Number.MAX_SAFE_INTEGER;
+    if (aIdx !== bIdx) return aIdx - bIdx;
+    // Fallback by title
+    return String(a.title || '').localeCompare(String(b.title || ''));
+  });
+  const out = ordered.map(a => ({ slug: a.slug, title: a.title, category: a.category || null }));
   res.json(out);
 });
 

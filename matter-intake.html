@@ -99,10 +99,14 @@
                     </div>
                     <div class="progress-step" data-step="2">
                         <span class="step-number">2</span>
-                        <span class="step-label">Services & Strategy</span>
+                        <span class="step-label">Timeline</span>
                     </div>
                     <div class="progress-step" data-step="3">
                         <span class="step-number">3</span>
+                        <span class="step-label">Services & Strategy</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-number">4</span>
                         <span class="step-label">Documents & Review</span>
                     </div>
                 </div>
@@ -164,8 +168,95 @@
                         </div>
                     </div>
 
-                    <!-- Step 2: Services & Strategy -->
+                    <!-- Step 2: Timeline -->
                     <div class="form-step" data-step="2">
+                        <div class="form-section">
+                            <h2 class="section-title">
+                                <i class="fa-solid fa-timeline"></i>
+                                Timeline of Events
+                            </h2>
+
+                            <div class="form-help">
+                                <i class="fa-solid fa-info-circle"></i>
+                                Add important events related to your matter. You can add single dates or date ranges, describe what happened, and attach any relevant files.
+                            </div>
+
+                            <div class="timeline-controls">
+                                <button type="button" class="btn btn--outline" id="addTimelineEvent">
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add Event
+                                </button>
+                                <button type="button" class="btn btn--secondary" id="suggestTimelineEvents">
+                                    <i class="fa-solid fa-magic-wand-sparkles"></i>
+                                    Suggest Events
+                                </button>
+                            </div>
+
+                            <!-- Inline Event Editor -->
+                            <div class="timeline-editor" id="timelineEventEditor" style="display: none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Event Type</label>
+                                        <div class="radio-group">
+                                            <label class="radio-item">
+                                                <input type="radio" name="timelineEventType" value="single" checked>
+                                                <span class="radiomark"></span>
+                                                Single Date
+                                            </label>
+                                            <label class="radio-item">
+                                                <input type="radio" name="timelineEventType" value="range">
+                                                <span class="radiomark"></span>
+                                                Date Range
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="timelineStartDate" class="form-label">Date <span class="required">*</span></label>
+                                        <input type="date" id="timelineStartDate" class="form-input">
+                                    </div>
+                                    <div class="form-group" id="timelineEndDateGroup" style="display: none;">
+                                        <label for="timelineEndDate" class="form-label">End Date <span class="required">*</span></label>
+                                        <input type="date" id="timelineEndDate" class="form-input">
+                                    </div>
+                                </div>
+
+                                <div class="form-group form-group--full">
+                                    <label for="timelineTitle" class="form-label">Event Title <span class="required">*</span></label>
+                                    <input type="text" id="timelineTitle" class="form-input" placeholder="e.g., Received demand letter">
+                                </div>
+
+                                <div class="form-group form-group--full">
+                                    <label for="timelineDescription" class="form-label">Description</label>
+                                    <textarea id="timelineDescription" class="form-textarea" rows="3" placeholder="Briefly describe what happened..."></textarea>
+                                </div>
+
+                                <div class="form-group form-group--full">
+                                    <label class="form-label">Attachments (optional)</label>
+                                    <input type="file" id="timelineAttachments" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                                </div>
+
+                                <div class="editor-actions">
+                                    <button type="button" class="btn btn--primary" id="saveTimelineEvent">
+                                        <i class="fa-solid fa-check"></i>
+                                        Save Event
+                                    </button>
+                                    <button type="button" class="btn btn--outline" id="cancelTimelineEvent">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="timeline-list" id="timelineEventsList"></div>
+
+                            <div class="error-message" id="timeline-error" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Services & Strategy -->
+                    <div class="form-step" data-step="3">
                         <div class="form-section">
                             <h2 class="section-title">
                                 <i class="fa-solid fa-handshake"></i>
@@ -275,8 +366,8 @@
                         </div>
                     </div>
 
-                    <!-- Step 3: Documents & Review -->
-                    <div class="form-step" data-step="3">
+                    <!-- Step 4: Documents & Review -->
+                    <div class="form-step" data-step="4">
                         <div class="form-section">
                             <h2 class="section-title">
                                 <i class="fa-solid fa-file-upload"></i>
@@ -492,6 +583,8 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
     <script src="js/matter-intake.js"></script>
     <script src="js/ai-chat.js"></script>
     <script src="js/file-upload.js"></script>

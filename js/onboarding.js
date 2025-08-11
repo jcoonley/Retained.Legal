@@ -17,6 +17,8 @@
     const continueBtn = document.getElementById('continueBtn');
     const signoutBtn = document.getElementById('signoutBtn');
     const message = document.getElementById('onboardingMessage');
+    const autoDev = new URLSearchParams(window.location.search).get('auto_dev') === '1';
+    const autoDevFlag = (function(){ try { return localStorage.getItem('rl_auto_dev') === '1'; } catch(_) { return false; } })();
 
     function updateButtonState() {
       const allChecked = acceptTos.checked && acceptDisclaimers.checked && texasOnly.checked;
@@ -25,6 +27,7 @@
 
     [acceptTos, acceptDisclaimers, texasOnly].forEach(cb => cb.addEventListener('change', updateButtonState));
     updateButtonState();
+    try { console.log(`[onboarding] autoDev=${autoDev} autoDevFlag=${autoDevFlag}`); } catch(_) {}
 
     if (signoutBtn) {
       signoutBtn.addEventListener('click', () => Auth.signOut());
@@ -38,6 +41,7 @@
           // Dev mode: use local flags
           const local = JSON.parse(localStorage.getItem('rl_legal') || 'null');
           if (local?.acceptedTos && local?.acceptedDisclaimers && local?.texasOnlyConfirmed) {
+            try { console.log('[onboarding] Already onboarded (dev); redirecting to education'); } catch(_) {}
             return window.location.replace('education.html');
           }
           return;
@@ -47,11 +51,19 @@
           const data = await res.json();
           const legal = data?.legal || {};
           if (legal.accepted_tos_at && legal.accepted_disclaimers_at && legal.texas_only_confirmed_at) {
+            try { console.log('[onboarding] Already onboarded (backend); redirecting to education'); } catch(_) {}
             window.location.replace('education.html');
           }
         }
       } catch (e) {
-        // ignore
+        // Network/other error: fall back to local flags if present
+        try {
+          const local = JSON.parse(localStorage.getItem('rl_legal') || 'null');
+          if (local?.acceptedTos && local?.acceptedDisclaimers && local?.texasOnlyConfirmed) {
+            try { console.log('[onboarding] Pre-check fallback: local flags present -> education'); } catch(_) {}
+            return window.location.replace('education.html');
+          }
+        } catch (_) {}
       }
     })();
 
@@ -63,6 +75,7 @@
         setLoading(true);
         try {
           const base = Auth.getBackendBase();
+          const devAuto = (autoDev || autoDevFlag);
           if (!base) {
             // Dev mode: store locally
             localStorage.setItem('rl_legal', JSON.stringify({
@@ -74,24 +87,38 @@
             setTimeout(() => window.location.assign('education.html'), 600);
             return;
           }
-
-          const res = await Auth.fetchWithAuth(`${base}/user/update_legal`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              acceptedTos: !!acceptTos.checked,
-              acceptedDisclaimers: !!acceptDisclaimers.checked,
-              texasOnlyConfirmed: !!texasOnly.checked
-            })
-          });
-
-          if (!res.ok) {
-            const text = await res.text();
-            throw new Error(text || 'Failed to save onboarding');
+          try {
+            const res = await Auth.fetchWithAuth(`${base}/user/update_legal`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                acceptedTos: !!acceptTos.checked,
+                acceptedDisclaimers: !!acceptDisclaimers.checked,
+                texasOnlyConfirmed: !!texasOnly.checked
+              })
+            });
+            if (!res.ok) {
+              const text = await res.text();
+              throw new Error(text || 'Failed to save onboarding');
+            }
+            setMessage('All set! Redirecting...', 'success');
+            setTimeout(() => window.location.assign('education.html'), 600);
+          } catch (err) {
+            if (devAuto) {
+              // Fallback to local dev flags when backend is unavailable during auto-dev
+              try {
+                localStorage.setItem('rl_legal', JSON.stringify({
+                  acceptedTos: !!acceptTos.checked,
+                  acceptedDisclaimers: !!acceptDisclaimers.checked,
+                  texasOnlyConfirmed: !!texasOnly.checked
+                }));
+              } catch(_) {}
+              setMessage('All set (dev fallback)! Redirecting...', 'success');
+              setTimeout(() => window.location.assign('education.html'), 600);
+            } else {
+              throw err;
+            }
           }
-
-          setMessage('All set! Redirecting...', 'success');
-          setTimeout(() => window.location.assign('education.html'), 600);
         } catch (err) {
           console.error(err);
           setMessage(err.message || 'Something went wrong. Please try again.', 'error');
@@ -99,6 +126,24 @@
           setLoading(false);
         }
       });
+    }
+
+    // Auto-complete onboarding in dev mode when flagged
+    if ((autoDev || autoDevFlag) && form && acceptTos && acceptDisclaimers && texasOnly) {
+      try {
+        acceptTos.checked = true;
+        acceptDisclaimers.checked = true;
+        texasOnly.checked = true;
+        updateButtonState();
+        setTimeout(() => {
+          try { console.log('[onboarding] Auto-dev: auto-check and submit'); } catch(_) {}
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            form.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        }, 150);
+      } catch(_) {}
     }
 
     function setLoading(loading) {

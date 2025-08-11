@@ -57,6 +57,20 @@ body.docs-page {
   outline: none;
 }
 
+/* Topic Groups */
+.docs-topics .topic-group { margin-top: 1rem; }
+.docs-topics .topic-group-title {
+  margin: 0.5rem 0 0.25rem 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-gray-mid);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.docs-topics .topic-sublist { list-style: none; margin: 0; padding-left: 0; }
+.docs-topics .topic-sublist li { margin: 0.15rem 0; }
+
 /* Content */
 .docs-content {
   padding: 1.25rem 1.5rem;
@@ -132,12 +146,14 @@ body.docs-page {
 .docs-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 /* Search */
-#docs-search {
+#docs-search,
+#edu-search {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-#docs-search input[type="search"] {
+#docs-search input[type="search"],
+#edu-search input[type="search"] {
   width: 260px;
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
@@ -145,7 +161,8 @@ body.docs-page {
   background: var(--color-white);
   color: var(--color-dark);
 }
-#docs-search button {
+#docs-search button,
+#edu-search button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

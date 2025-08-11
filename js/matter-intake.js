@@ -10,12 +10,16 @@ class MatterIntakeController {
         this.matterData = {};
         this.currentMethod = 'form'; // 'form' or 'ai'
         this.currentStep = 1;
-        this.totalSteps = 3;
+        this.totalSteps = 4;
         this.n8nWebhookUrl = '/api/matter-intake'; // Will be configured for n8n
         this.clientId = null;
         this.matterId = null;
         this.autoSaveInterval = null;
         this.uploadedFiles = [];
+        this.timelineEvents = [];
+        this.timelineEditingIndex = null;
+        this.sessionId = null;
+        this.backendBase = (window.Auth && typeof Auth.getBackendBase === 'function') ? Auth.getBackendBase() : '';
         
         this.init();
     }
@@ -38,6 +42,9 @@ class MatterIntakeController {
         
         // Initialize method selection
         this.initializeMethodSelection();
+        
+        // Load any existing backend intake session data (timeline)
+        await this.loadIntakeSessionFromBackend();
         
         console.log('Matter Intake Controller initialized');
     }
@@ -100,6 +107,9 @@ class MatterIntakeController {
         
         // Services needed checkboxes
         this.initializeServicesValidation();
+        
+        // Timeline UI
+        this.initializeTimelineUI();
     }
 
     initializeMethodSelection() {
@@ -170,6 +180,11 @@ class MatterIntakeController {
             return;
         }
         
+        // Persist timeline step to backend when leaving step 2
+        if (this.currentStep === 2) {
+            await this.saveTimelineStepToBackend(true).catch(() => {});
+        }
+        
         if (this.currentStep < this.totalSteps) {
             this.currentStep++;
             this.showStep(this.currentStep);
@@ -190,8 +205,10 @@ class MatterIntakeController {
             case 1:
                 return this.validateStep1();
             case 2:
-                return this.validateStep2();
+                return this.validateTimelineStep();
             case 3:
+                return this.validateStep2();
+            case 4:
                 return this.validateStep3();
             default:
                 return true;
@@ -303,6 +320,205 @@ class MatterIntakeController {
                 }
             });
         });
+    }
+
+    // Timeline Management
+    initializeTimelineUI() {
+        // Elements
+        this.addTimelineBtn = document.getElementById('addTimelineEvent');
+        this.suggestTimelineBtn = document.getElementById('suggestTimelineEvents');
+        this.timelineEditor = document.getElementById('timelineEventEditor');
+        this.timelineStartDate = document.getElementById('timelineStartDate');
+        this.timelineEndDate = document.getElementById('timelineEndDate');
+        this.timelineEndDateGroup = document.getElementById('timelineEndDateGroup');
+        this.timelineTitle = document.getElementById('timelineTitle');
+        this.timelineDescription = document.getElementById('timelineDescription');
+        this.timelineAttachments = document.getElementById('timelineAttachments');
+        this.timelineSaveBtn = document.getElementById('saveTimelineEvent');
+        this.timelineCancelBtn = document.getElementById('cancelTimelineEvent');
+        this.timelineEventsList = document.getElementById('timelineEventsList');
+        this.timelineError = document.getElementById('timeline-error');
+        
+        // Radio change: toggle end date visibility
+        const typeRadios = document.querySelectorAll('input[name="timelineEventType"]');
+        typeRadios.forEach(r => r.addEventListener('change', () => this.toggleEndDateVisibility()));
+        this.toggleEndDateVisibility();
+        
+        // Buttons
+        if (this.addTimelineBtn) {
+            this.addTimelineBtn.addEventListener('click', () => this.openTimelineEditor());
+        }
+        if (this.suggestTimelineBtn) {
+            this.suggestTimelineBtn.addEventListener('click', () => this.suggestTimelineEvents());
+        }
+        if (this.timelineSaveBtn) {
+            this.timelineSaveBtn.addEventListener('click', () => this.saveTimelineEventFromEditor());
+        }
+        if (this.timelineCancelBtn) {
+            this.timelineCancelBtn.addEventListener('click', () => this.closeTimelineEditor());
+        }
+        
+        // Initial render
+        this.renderTimelineEvents();
+    }
+    
+    toggleEndDateVisibility() {
+        const type = (document.querySelector('input[name="timelineEventType"]:checked')?.value) || 'single';
+        if (this.timelineEndDateGroup) {
+            this.timelineEndDateGroup.style.display = type === 'range' ? 'block' : 'none';
+        }
+    }
+    
+    openTimelineEditor(index = null) {
+        this.timelineEditingIndex = (typeof index === 'number') ? index : null;
+        // Reset first
+        this.resetTimelineEditor();
+        // If editing, populate
+        if (this.timelineEditingIndex !== null) {
+            const ev = this.timelineEvents[this.timelineEditingIndex];
+            if (ev) {
+                const typeInputs = document.querySelectorAll('input[name="timelineEventType"]');
+                typeInputs.forEach(i => i.checked = (i.value === (ev.type || 'single')));
+                this.toggleEndDateVisibility();
+                this.timelineStartDate.value = ev.startDate || '';
+                if (ev.type === 'range' && this.timelineEndDate) {
+                    this.timelineEndDate.value = ev.endDate || '';
+                }
+                this.timelineTitle.value = ev.title || '';
+                this.timelineDescription.value = ev.description || '';
+            }
+        }
+        if (this.timelineEditor) this.timelineEditor.style.display = 'block';
+    }
+    
+    closeTimelineEditor() {
+        if (this.timelineEditor) this.timelineEditor.style.display = 'none';
+        this.timelineEditingIndex = null;
+    }
+    
+    resetTimelineEditor() {
+        try {
+            const typeInputs = document.querySelectorAll('input[name="timelineEventType"]');
+            typeInputs.forEach(i => i.checked = (i.value === 'single'));
+            this.toggleEndDateVisibility();
+            if (this.timelineStartDate) this.timelineStartDate.value = '';
+            if (this.timelineEndDate) this.timelineEndDate.value = '';
+            if (this.timelineTitle) this.timelineTitle.value = '';
+            if (this.timelineDescription) this.timelineDescription.value = '';
+            if (this.timelineAttachments) this.timelineAttachments.value = '';
+        } catch (_) {}
+    }
+    
+    saveTimelineEventFromEditor() {
+        // Basic validation
+        const type = (document.querySelector('input[name="timelineEventType"]:checked')?.value) || 'single';
+        const start = (this.timelineStartDate?.value || '').trim();
+        const end = (this.timelineEndDate?.value || '').trim();
+        const title = (this.timelineTitle?.value || '').trim();
+        const desc = (this.timelineDescription?.value || '').trim();
+        
+        let valid = true;
+        if (!start) valid = false;
+        if (!title) valid = false;
+        if (type === 'range' && (!end || end < start)) valid = false;
+        
+        if (!valid) {
+            this.showError(this.timelineError, 'Please complete required fields (date and title). For ranges, end date must be after start date.');
+            return;
+        } else {
+            this.clearError(this.timelineError);
+        }
+        
+        // Capture attachments metadata only (no upload here)
+        const atts = [];
+        try {
+            const files = Array.from(this.timelineAttachments?.files || []);
+            files.forEach(f => atts.push({ name: f.name, size: f.size, type: f.type }));
+        } catch (_) {}
+        
+        const event = { type, startDate: start, endDate: type === 'range' ? end : null, title, description: desc, attachments: atts };
+        
+        if (this.timelineEditingIndex !== null && this.timelineEditingIndex >= 0 && this.timelineEditingIndex < this.timelineEvents.length) {
+            this.timelineEvents[this.timelineEditingIndex] = event;
+        } else {
+            this.timelineEvents.push(event);
+        }
+        
+        // Sort by start date ASC
+        this.timelineEvents.sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || '')));
+        
+        // Update UI and persist
+        this.renderTimelineEvents();
+        this.closeTimelineEditor();
+        this.saveProgress();
+        
+        // Save to backend (best-effort)
+        this.saveTimelineStepToBackend().catch(() => {});
+    }
+    
+    renderTimelineEvents() {
+        if (!this.timelineEventsList) return;
+        if (!Array.isArray(this.timelineEvents)) this.timelineEvents = [];
+        
+        if (this.timelineEvents.length === 0) {
+            this.timelineEventsList.innerHTML = '<div class="empty-state">No events added yet. Click "Add Event" to begin.</div>';
+            return;
+        }
+        
+        const html = this.timelineEvents.map((ev, idx) => {
+            const dateText = ev.type === 'range' && ev.endDate ? `${ev.startDate} to ${ev.endDate}` : `${ev.startDate}`;
+            const attCount = Array.isArray(ev.attachments) ? ev.attachments.length : 0;
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-item__date"><i class="fa-regular fa-calendar"></i> ${dateText}</div>
+                    <div class="timeline-item__content">
+                        <h4 class="timeline-item__title">${this.escapeHtml(ev.title || '')}</h4>
+                        ${ev.description ? `<p class="timeline-item__desc">${this.escapeHtml(ev.description)}</p>` : ''}
+                        <div class="timeline-item__meta">
+                            ${attCount ? `<span class="badge"><i class=\"fa-solid fa-paperclip\"></i> ${attCount} file${attCount !== 1 ? 's' : ''}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="timeline-item__actions">
+                        <button type="button" class="btn btn--sm" onclick="matterIntake.editTimelineEvent(${idx})"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button type="button" class="btn btn--sm btn--outline" onclick="matterIntake.deleteTimelineEvent(${idx})"><i class="fa-solid fa-trash"></i> Remove</button>
+                    </div>
+                </div>`;
+        }).join('');
+        
+        this.timelineEventsList.innerHTML = html;
+    }
+    
+    editTimelineEvent(index) {
+        if (typeof index !== 'number') return;
+        this.openTimelineEditor(index);
+    }
+    
+    deleteTimelineEvent(index) {
+        if (typeof index !== 'number') return;
+        if (index < 0 || index >= this.timelineEvents.length) return;
+        this.timelineEvents.splice(index, 1);
+        this.renderTimelineEvents();
+        this.saveProgress();
+        this.saveTimelineStepToBackend().catch(() => {});
+    }
+    
+    validateTimelineStep() {
+        if (!Array.isArray(this.timelineEvents) || this.timelineEvents.length === 0) {
+            this.showError(this.timelineError, 'Please add at least one timeline event.');
+            return false;
+        }
+        this.clearError(this.timelineError);
+        return true;
+    }
+    
+    suggestTimelineEvents() {
+        // Placeholder: In future, call backend/AI to suggest events based on matter description
+        const desc = (document.getElementById('matterDescription')?.value || '').trim();
+        if (!desc) {
+            this.showNotification('Enter your matter description first so I can suggest events.', 'info');
+            return;
+        }
+        this.showNotification('Suggestions feature coming soon. For now, add events manually.', 'info');
     }
 
     // File Upload Management
@@ -434,6 +650,8 @@ class MatterIntakeController {
             if (result.success) {
                 this.showNotification('Matter intake submitted successfully! We will review your case and contact you soon.', 'success');
                 this.clearSavedProgress();
+                // Finalize backend intake session (best-effort)
+                this.finalizeIntakeBackend().catch(() => {});
                 
                 // Optionally redirect or reset form
                 setTimeout(() => {
@@ -478,6 +696,8 @@ class MatterIntakeController {
             size: file.size,
             type: file.type
         }));
+        // Timeline events
+        data.timelineEvents = Array.isArray(this.timelineEvents) ? this.timelineEvents : [];
         
         return data;
     }
@@ -575,6 +795,11 @@ class MatterIntakeController {
                         }
                     }
                 });
+                // Restore timeline events if present
+                if (Array.isArray(progressData.formData.timelineEvents)) {
+                    this.timelineEvents = progressData.formData.timelineEvents;
+                    this.renderTimelineEvents();
+                }
             }
             
             // Restore step and method
@@ -691,6 +916,93 @@ class MatterIntakeController {
         
         // Show notification
         this.showNotification('Client connection removed. You can continue without client data or complete client intake first.', 'info');
+    }
+
+    // Backend Intake Session Integration
+    async loadIntakeSessionFromBackend() {
+        try {
+            if (!this.backendBase || !(window.Auth && Auth.isAuthenticated && Auth.isAuthenticated())) return;
+            // Try active or latest session
+            const res = await Auth.fetchWithAuth(`${this.backendBase}/intake/session`, { method: 'GET' });
+            if (!res.ok) return;
+            const { session } = await res.json();
+            if (!session || !session.id) return;
+            this.sessionId = session.id;
+            const timeline = session.steps?.timeline;
+            if (timeline && timeline.data && Array.isArray(timeline.data.events)) {
+                this.timelineEvents = timeline.data.events;
+                this.renderTimelineEvents();
+            }
+        } catch (e) {
+            console.warn('Failed to load backend intake session:', e);
+        }
+    }
+    
+    async ensureIntakeSession() {
+        if (this.sessionId) return this.sessionId;
+        if (!this.backendBase || !(window.Auth && Auth.isAuthenticated && Auth.isAuthenticated())) return null;
+        try {
+            const matterTypeEl = document.getElementById('matterType');
+            const matterType = matterTypeEl && matterTypeEl.value ? matterTypeEl.value : 'general';
+            const res = await Auth.fetchWithAuth(`${this.backendBase}/intake/session`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ resume: true, matterType })
+            });
+            if (!res.ok) return null;
+            const json = await res.json();
+            const session = json.session;
+            if (session && session.id) this.sessionId = session.id;
+            return this.sessionId;
+        } catch (e) {
+            console.warn('Failed to ensure intake session:', e);
+            return null;
+        }
+    }
+    
+    async saveTimelineStepToBackend(validOverride = undefined) {
+        const sid = await this.ensureIntakeSession();
+        if (!sid) return;
+        const data = { events: Array.isArray(this.timelineEvents) ? this.timelineEvents : [] };
+        const valid = typeof validOverride === 'boolean' ? validOverride : (data.events.length > 0);
+        try {
+            const res = await Auth.fetchWithAuth(`${this.backendBase}/intake/session/${encodeURIComponent(sid)}/step`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ step: 'timeline', data, valid })
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                console.warn('Timeline step save failed:', t);
+            }
+        } catch (e) {
+            console.warn('Error saving timeline step:', e);
+        }
+    }
+
+    async finalizeIntakeBackend() {
+        try {
+            if (!this.sessionId || !this.backendBase || !(window.Auth && Auth.isAuthenticated && Auth.isAuthenticated())) return;
+            const res = await Auth.fetchWithAuth(`${this.backendBase}/intake/session/${encodeURIComponent(this.sessionId)}/finalize`, {
+                method: 'POST'
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                console.warn('Finalize intake failed:', t);
+            }
+        } catch (e) {
+            console.warn('Error finalizing intake:', e);
+        }
+    }
+
+    // Small helper to escape HTML when rendering user strings
+    escapeHtml(s) {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
     }
 
     // Utility Methods

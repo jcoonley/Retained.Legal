@@ -181,25 +181,38 @@ function initSocialSignIn() {
  * Initialize Google Identity Services sign-in
  */
 function initGoogleSignIn() {
-    const el = document.getElementById('googleSignInBtn');
-    if (!el) return;
     const cfg = window.APP_CONFIG || {};
+    const autoDev = new URLSearchParams(window.location.search).get('auto_dev') === '1';
+    const autoDevFlag = (function(){
+        try { return localStorage.getItem('rl_auto_dev') === '1'; } catch(_) { return false; }
+    })();
     // Dev fallback if GIS not configured
     if (!cfg.GOOGLE_OAUTH_CLIENT_ID) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn--outline btn--full social-btn';
-        try {
-            const base = window.Auth?.getBackendBase ? window.Auth.getBackendBase() : '';
-            btn.textContent = base ? 'Dev Sign-In (backend)' : 'Dev Sign-In (no backend)';
-        } catch (_) {
-            btn.textContent = 'Dev Sign-In (no backend)';
+        if (autoDev || autoDevFlag) {
+            try { localStorage.setItem('rl_auto_dev', '1'); } catch (_) {}
+            try { console.log('Auto-dev: triggering devSignIn (param or flag)'); } catch(_) {}
+            devSignIn();
+            return;
+        } else {
+            const el = document.getElementById('googleSignInBtn');
+            if (!el) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn--outline btn--full social-btn';
+            try {
+                const base = window.Auth?.getBackendBase ? window.Auth.getBackendBase() : '';
+                btn.textContent = base ? 'Dev Sign-In (backend)' : 'Dev Sign-In (no backend)';
+            } catch (_) {
+                btn.textContent = 'Dev Sign-In (no backend)';
+            }
+            btn.addEventListener('click', devSignIn);
+            el.appendChild(btn);
+            try { console.warn('GOOGLE_OAUTH_CLIENT_ID missing. Showing Dev Sign-In fallback.'); } catch(_) {}
+            return;
         }
-        btn.addEventListener('click', devSignIn);
-        el.appendChild(btn);
-        console.warn('GOOGLE_OAUTH_CLIENT_ID missing. Showing Dev Sign-In fallback.');
-        return;
     }
+    const el = document.getElementById('googleSignInBtn');
+    if (!el) return;
     if (window.Auth) {
         Auth.initGoogle({ buttonId: 'googleSignInBtn' });
     } else {
